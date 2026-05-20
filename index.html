@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>GMSS — Gerenciamento Médico em Serviços de Saúde</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --forest:#0C2B1E;
+  --forest-mid:#143826;
+  --forest-light:#1B5C3A;
+  --emerald:#217A4B;
+  --emerald-bright:#2BA862;
+  --copper:#B8732A;
+  --copper-light:#D4954E;
+  --copper-pale:#F0C88A;
+  --cream:#FAF7F0;
+  --cream-dark:#F0EBE0;
+  --white:#FFFFFF;
+  --text-dark:#1A1F14;
+  --text-mid:#3D4A38;
+  --text-muted:#6B7564;
+  --border-light:rgba(12,43,30,0.1);
+  --border-mid:rgba(12,43,30,0.18);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;color:var(--text-dark);background:var(--cream);line-height:1.6;font-size:16px}
+
+/* ── UTILS ── */
+.container{max-width:1200px;margin:0 auto;padding:0 64px}
+@media(max-width:900px){.container{padding:0 24px}}
+
+/* ── NAV ── */
+nav{background:var(--forest);position:sticky;top:0;z-index:1000;border-bottom:1px solid rgba(255,255,255,0.05)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px}
+.nav-logo{display:flex;align-items:center;gap:14px;text-decoration:none}
+.nav-mark{width:42px;height:42px;background:var(--copper);border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-weight:700;color:white;font-size:18px;flex-shrink:0;letter-spacing:-0.02em}
+.nav-wordmark{}
+.nav-wordmark strong{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;color:white;font-size:14px;letter-spacing:0.06em}
+.nav-wordmark span{display:block;font-size:10px;color:rgba(255,255,255,0.42);letter-spacing:0.14em;text-transform:uppercase;font-weight:300;margin-top:1px}
+.nav-links{display:flex;gap:24px}
+.nav-links a{color:rgba(255,255,255,0.65);font-size:13px;text-decoration:none;letter-spacing:0.02em;transition:color 0.2s;font-weight:400}
+.nav-links a:hover{color:var(--copper-pale)}
+.nav-cta{background:var(--copper);color:white;border:none;padding:10px 26px;border-radius:5px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:0.04em;transition:background 0.2s;text-decoration:none;display:inline-block;white-space:nowrap;flex-shrink:0}
+.nav-cta:hover{background:var(--copper-light)}
+
+/* ── HERO ── */
+.hero{background:var(--forest);padding:0;overflow:hidden;position:relative}
+.hero-bg-lines{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.hero-bg-lines::before{content:'';position:absolute;top:-200px;right:-200px;width:700px;height:700px;border:1px solid rgba(255,255,255,0.03);border-radius:50%}
+.hero-bg-lines::after{content:'';position:absolute;top:-100px;right:-100px;width:500px;height:500px;border:1px solid rgba(255,255,255,0.04);border-radius:50%}
+.hero-grid-pattern{position:absolute;inset:0;opacity:0.025;background-image:linear-gradient(rgba(255,255,255,0.6) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.6) 1px,transparent 1px);background-size:48px 48px;pointer-events:none}
+.hero-inner{display:grid;grid-template-columns:1.05fr 0.95fr;min-height:580px;position:relative;z-index:1}
+.hero-left{padding:72px 48px 72px 0;display:flex;flex-direction:column;justify-content:center}
+.hero-right{background:rgba(255,255,255,0.03);border-left:1px solid rgba(255,255,255,0.06);padding:48px 40px;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(184,115,42,0.16);border:1px solid rgba(184,115,42,0.3);color:var(--copper-pale);padding:6px 16px;border-radius:4px;font-size:10px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:28px;width:fit-content}
+.hero-badge::before{content:'';width:5px;height:5px;background:var(--copper-pale);border-radius:50%;flex-shrink:0}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:54px;font-weight:700;color:white;line-height:1.1;margin-bottom:24px;letter-spacing:-0.02em}
+.hero h1 em{color:var(--copper-pale);font-style:italic}
+.hero-desc{color:rgba(255,255,255,0.68);font-size:15px;line-height:1.8;margin-bottom:16px;font-weight:300;max-width:560px}
+.hero-desc strong{color:rgba(255,255,255,0.9);font-weight:500}
+.hero-rdcs{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.09);border-radius:6px;padding:14px 18px;margin-bottom:32px;max-width:560px}
+.hero-rdcs p{font-size:11px;color:rgba(255,255,255,0.4);letter-spacing:0.08em;text-transform:uppercase;font-weight:600;margin-bottom:8px}
+.hero-rdcs-list{display:flex;flex-wrap:wrap;gap:7px}
+.rdc-pill{background:rgba(184,115,42,0.18);border:1px solid rgba(184,115,42,0.3);color:var(--copper-pale);padding:3px 12px;border-radius:3px;font-size:11px;font-weight:500;letter-spacing:0.04em}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn-primary{background:var(--copper);color:white;border:none;padding:14px 32px;border-radius:5px;font-size:14px;font-weight:600;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:background 0.2s;text-decoration:none;display:inline-block;letter-spacing:0.02em}
+.btn-primary:hover{background:var(--copper-light)}
+.btn-outline{background:transparent;color:white;border:1px solid rgba(255,255,255,0.22);padding:14px 32px;border-radius:5px;font-size:14px;font-weight:400;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:all 0.2s;text-decoration:none;display:inline-block}
+.btn-outline:hover{border-color:rgba(255,255,255,0.45);background:rgba(255,255,255,0.04)}
+
+/* HERO RIGHT — RISK CARDS */
+.risk-header{font-size:10px;color:rgba(255,255,255,0.35);letter-spacing:0.14em;text-transform:uppercase;font-weight:600;margin-bottom:4px}
+.risk-card{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.07);border-radius:8px;padding:16px 18px;transition:background 0.2s}
+.risk-card:hover{background:rgba(255,255,255,0.08)}
+.risk-card-head{display:flex;align-items:center;gap:10px;margin-bottom:7px}
+.risk-card-head i{font-size:18px;color:var(--copper-pale)}
+.risk-card-head strong{font-size:13px;color:white;font-weight:600}
+.risk-card p{font-size:12px;color:rgba(255,255,255,0.45);line-height:1.6}
+
+/* ── STATS ── */
+.stats-bar{background:var(--forest-mid);border-bottom:2px solid var(--copper)}
+.stats-inner{display:grid;grid-template-columns:repeat(5,1fr);padding:0}
+.stat-item{text-align:center;padding:24px 16px;border-right:1px solid rgba(255,255,255,0.05)}
+.stat-item:last-child{border-right:none}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:32px;color:var(--copper-pale);font-weight:700;line-height:1}
+.stat-label{font-size:10px;color:rgba(255,255,255,0.38);margin-top:5px;letter-spacing:0.1em;text-transform:uppercase}
+
+/* ── ALERTA REGULATORIO ── */
+.alert-bar{background:var(--copper);padding:18px 0}
+.alert-inner{display:flex;align-items:center;gap:20px}
+.alert-icon{width:44px;height:44px;min-width:44px;background:rgba(255,255,255,0.15);border-radius:6px;display:flex;align-items:center;justify-content:center}
+.alert-icon i{font-size:22px;color:white}
+.alert-text strong{display:block;font-size:14px;font-weight:600;color:white}
+.alert-text p{font-size:13px;color:rgba(255,255,255,0.82);margin-top:2px;line-height:1.5}
+.alert-cta{margin-left:auto;background:white;color:var(--copper);border:none;padding:10px 22px;border-radius:4px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;white-space:nowrap;text-decoration:none;display:inline-block;flex-shrink:0}
+
+/* ── SECTION BASE ── */
+section{padding:88px 0}
+.section-header{margin-bottom:56px}
+.section-tag{display:inline-block;color:var(--emerald);font-size:11px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;margin-bottom:10px}
+section h2{font-family:'Cormorant Garamond',serif;font-size:42px;font-weight:700;color:var(--forest);line-height:1.2;letter-spacing:-0.02em}
+.section-sub{color:var(--text-muted);font-size:15px;margin-top:12px;line-height:1.75;max-width:600px}
+
+/* ── SERVIÇOS ── */
+.services-bg{background:var(--white)}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.service-card{border:1px solid var(--border-light);border-radius:12px;overflow:hidden;background:var(--cream);transition:transform 0.25s,box-shadow 0.25s}
+.service-card:hover{transform:translateY(-5px);box-shadow:0 20px 48px rgba(12,43,30,0.12)}
+.card-top{background:var(--forest);padding:32px 28px 26px;position:relative;overflow:hidden}
+.card-top-accent{position:absolute;top:0;right:0;width:120px;height:120px;background:rgba(255,255,255,0.025);border-radius:0 0 0 120px}
+.card-num{position:absolute;top:16px;right:20px;font-family:'Cormorant Garamond',serif;font-size:48px;color:rgba(255,255,255,0.05);font-weight:700;line-height:1}
+.card-icon{width:50px;height:50px;background:rgba(184,115,42,0.18);border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;position:relative;z-index:1}
+.card-icon i{font-size:26px;color:var(--copper-pale)}
+.card-title{font-family:'Cormorant Garamond',serif;font-size:20px;color:white;font-weight:600;line-height:1.25;position:relative;z-index:1}
+.card-rdcs{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;position:relative;z-index:1}
+.card-rdc{font-size:10px;color:rgba(255,255,255,0.45);background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);padding:2px 10px;border-radius:3px;letter-spacing:0.04em}
+.card-body{padding:26px 28px 30px}
+.card-desc{font-size:14px;color:var(--text-muted);line-height:1.75;margin-bottom:20px}
+.card-includes{margin-bottom:20px}
+.card-includes h4{font-size:10px;font-weight:600;color:var(--text-mid);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:10px}
+.include-list{display:flex;flex-direction:column;gap:7px}
+.include-item{display:flex;align-items:flex-start;gap:9px;font-size:13px;color:var(--text-dark)}
+.include-item i{font-size:15px;color:var(--emerald);margin-top:1px;flex-shrink:0}
+.card-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.tag{background:white;border:1px solid var(--border-mid);color:var(--forest);font-size:11px;padding:4px 12px;border-radius:4px;font-weight:500}
+.card-cta{display:inline-flex;align-items:center;gap:8px;color:var(--emerald);font-size:13px;font-weight:600;text-decoration:none;margin-top:20px;transition:gap 0.2s;letter-spacing:0.02em}
+.card-cta:hover{gap:14px}
+.card-cta i{font-size:16px}
+
+/* ── LEGISLAÇÃO ── */
+.leg-bg{background:var(--forest)}
+.leg-bg h2{color:white}
+.leg-bg .section-tag{color:var(--copper-pale)}
+.leg-bg .section-sub{color:rgba(255,255,255,0.52)}
+.leg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:40px}
+.leg-card{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:28px;transition:background 0.2s}
+.leg-card:hover{background:rgba(255,255,255,0.08)}
+.leg-rdc{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--copper-pale);margin-bottom:4px}
+.leg-title{font-size:13px;font-weight:600;color:white;margin-bottom:10px}
+.leg-desc{font-size:13px;color:rgba(255,255,255,0.48);line-height:1.65}
+.leg-items{display:flex;flex-direction:column;gap:7px;margin-top:12px}
+.leg-item{display:flex;align-items:flex-start;gap:8px;font-size:12px;color:rgba(255,255,255,0.42)}
+.leg-item i{font-size:14px;color:var(--copper-light);margin-top:1px;flex-shrink:0}
+.leg-alert{background:rgba(184,115,42,0.12);border:1px solid rgba(184,115,42,0.25);border-radius:8px;padding:22px 24px;display:flex;align-items:flex-start;gap:18px}
+.leg-alert i{font-size:28px;color:var(--copper-pale);flex-shrink:0;margin-top:2px}
+.leg-alert p{font-size:14px;color:rgba(255,255,255,0.72);line-height:1.7}
+.leg-alert strong{color:var(--copper-pale)}
+
+/* ── DIFERENCIAIS ── */
+.dif-bg{background:var(--cream)}
+.dif-layout{display:grid;grid-template-columns:1fr 1.6fr;gap:64px;align-items:start}
+.dif-side-title{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:700;color:var(--forest);line-height:1.2;margin-bottom:20px}
+.dif-side-p{font-size:14px;color:var(--text-muted);line-height:1.75;margin-bottom:16px}
+.dif-side-cta{display:inline-flex;align-items:center;gap:8px;background:var(--forest);color:white;padding:13px 26px;border-radius:5px;text-decoration:none;font-size:13px;font-weight:600;margin-top:12px;transition:background 0.2s;letter-spacing:0.02em}
+.dif-side-cta:hover{background:var(--forest-mid)}
+.dif-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.dif-card{background:white;border:1px solid var(--border-light);border-radius:10px;padding:22px;transition:box-shadow 0.2s}
+.dif-card:hover{box-shadow:0 8px 24px rgba(12,43,30,0.08)}
+.dif-icon{width:44px;height:44px;background:rgba(12,43,30,0.06);border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.dif-icon i{font-size:22px;color:var(--forest-light)}
+.dif-card h3{font-size:14px;font-weight:600;color:var(--forest);margin-bottom:7px}
+.dif-card p{font-size:13px;color:var(--text-muted);line-height:1.65}
+
+/* ── COMO FUNCIONA ── */
+.how-bg{background:var(--white)}
+.how-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+.how-steps::after{content:'';position:absolute;top:28px;left:calc(12.5% + 20px);right:calc(12.5% + 20px);height:1px;background:var(--border-light);z-index:0}
+.step-item{text-align:center;padding:0 16px;position:relative;z-index:1}
+.step-circle{width:56px;height:56px;background:var(--forest);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;position:relative}
+.step-circle::after{content:'';position:absolute;inset:-4px;border:1px solid var(--border-light);border-radius:50%}
+.step-circle i{font-size:24px;color:var(--copper-pale)}
+.step-num{position:absolute;top:-6px;right:-6px;width:20px;height:20px;background:var(--copper);border-radius:50%;font-size:10px;font-weight:700;color:white;display:flex;align-items:center;justify-content:center}
+.step-item h3{font-size:14px;font-weight:600;color:var(--forest);margin-bottom:8px}
+.step-item p{font-size:13px;color:var(--text-muted);line-height:1.65}
+
+/* ── ATUAÇÃO NACIONAL ── */
+.nacional-bg{background:var(--forest-mid)}
+.nacional-bg h2{color:white}
+.nacional-bg .section-tag{color:var(--copper-pale)}
+.nacional-layout{display:grid;grid-template-columns:1.1fr 0.9fr;gap:64px;align-items:center}
+.nacional-text p{font-size:14px;color:rgba(255,255,255,0.6);line-height:1.8;margin-bottom:16px}
+.nacional-text strong{color:rgba(255,255,255,0.88)}
+.nacional-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.nacional-tag{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.7);padding:6px 14px;border-radius:4px;font-size:12px;font-weight:500}
+.nacional-stats{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.nac-stat{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:24px;text-align:center}
+.nac-stat-num{font-family:'Cormorant Garamond',serif;font-size:40px;color:var(--copper-pale);font-weight:700;line-height:1}
+.nac-stat-label{font-size:11px;color:rgba(255,255,255,0.4);margin-top:6px;letter-spacing:0.08em;text-transform:uppercase;line-height:1.4}
+
+/* ── SOBRE ── */
+.sobre-bg{background:var(--cream-dark)}
+.sobre-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
+.sobre-left{}
+.sobre-left h2{font-family:'Cormorant Garamond',serif;font-size:40px;color:var(--forest);margin-bottom:20px;line-height:1.15}
+.sobre-left p{font-size:14px;color:var(--text-muted);line-height:1.8;margin-bottom:14px}
+.sobre-pilares{margin-top:28px;display:flex;flex-direction:column;gap:14px}
+.pilar{display:flex;gap:14px;padding:16px;background:white;border:1px solid var(--border-light);border-radius:8px}
+.pilar-icon{width:38px;height:38px;min-width:38px;background:rgba(12,43,30,0.07);border-radius:7px;display:flex;align-items:center;justify-content:center}
+.pilar-icon i{font-size:18px;color:var(--forest-light)}
+.pilar h4{font-size:13px;font-weight:600;color:var(--forest);margin-bottom:3px}
+.pilar p{font-size:12px;color:var(--text-muted);line-height:1.55}
+.sobre-right{}
+.sobre-quote-box{background:var(--forest);border-radius:12px;padding:36px;margin-bottom:24px;position:relative;overflow:hidden}
+.sobre-quote-box::before{content:'"';position:absolute;top:-10px;left:16px;font-family:'Cormorant Garamond',serif;font-size:120px;color:rgba(184,115,42,0.2);line-height:1;font-weight:700}
+.sobre-quote-text{font-family:'Cormorant Garamond',serif;font-size:22px;color:white;font-weight:500;line-height:1.45;position:relative;z-index:1;font-style:italic}
+.sobre-quote-author{font-size:12px;color:rgba(255,255,255,0.4);margin-top:14px;font-style:normal;font-family:'Plus Jakarta Sans',sans-serif;position:relative;z-index:1}
+.sobre-compliance{background:white;border:1px solid var(--border-light);border-radius:10px;padding:24px}
+.sobre-compliance h4{font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-muted);margin-bottom:14px}
+.compliance-list{display:flex;flex-direction:column;gap:10px}
+.comp-item{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--text-dark)}
+.comp-dot{width:7px;height:7px;background:var(--emerald);border-radius:50%;flex-shrink:0}
+
+/* ── CONTATO ── */
+.contact-bg{background:var(--white)}
+.contact-grid{display:grid;grid-template-columns:0.9fr 1.1fr;gap:56px;align-items:start}
+.contact-left h3{font-family:'Cormorant Garamond',serif;font-size:32px;color:var(--forest);margin-bottom:14px;line-height:1.2}
+.contact-left p{font-size:14px;color:var(--text-muted);line-height:1.75;margin-bottom:28px}
+.contact-items{display:flex;flex-direction:column;gap:0}
+.ci{display:flex;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--border-light)}
+.ci-icon{width:42px;height:42px;min-width:42px;background:rgba(12,43,30,0.06);border-radius:8px;display:flex;align-items:center;justify-content:center}
+.ci-icon i{font-size:20px;color:var(--forest-light)}
+.ci-label{font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:var(--text-muted);font-weight:600;margin-bottom:2px}
+.ci-val{font-size:14px;color:var(--text-dark);font-weight:500}
+.whatsapp-btn{display:inline-flex;align-items:center;gap:10px;background:#25D366;color:white;padding:13px 28px;border-radius:6px;text-decoration:none;font-size:14px;font-weight:600;margin-top:24px;transition:background 0.2s}
+.whatsapp-btn:hover{background:#1ebe5a}
+.whatsapp-btn i{font-size:20px}
+.form-card{background:var(--cream);border:1px solid var(--border-mid);border-radius:14px;padding:38px}
+.form-title{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--forest);font-weight:600;margin-bottom:22px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fg{margin-bottom:14px}
+.fg label{display:block;font-size:11px;font-weight:600;color:var(--text-muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:7px}
+.fg input,.fg select,.fg textarea{width:100%;padding:11px 15px;border:1px solid var(--border-mid);border-radius:6px;font-size:14px;font-family:'Plus Jakarta Sans',sans-serif;color:var(--text-dark);background:white;outline:none;transition:border-color 0.2s;appearance:none;-webkit-appearance:none}
+.fg select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236B7564' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--emerald);box-shadow:0 0 0 3px rgba(27,92,58,0.1)}
+.fg textarea{resize:vertical;min-height:100px;line-height:1.6}
+.form-submit{width:100%;background:var(--forest);color:white;border:none;padding:15px;border-radius:6px;font-size:15px;font-weight:600;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;margin-top:8px;transition:background 0.2s;display:flex;align-items:center;justify-content:center;gap:10px;letter-spacing:0.03em}
+.form-submit:hover{background:var(--forest-light)}
+.form-submit i{font-size:18px}
+.form-note{font-size:11px;color:var(--text-muted);text-align:center;margin-top:12px;line-height:1.6}
+
+/* ── FOOTER ── */
+footer{background:var(--forest)}
+.footer-top{padding:56px 0 40px;border-bottom:1px solid rgba(255,255,255,0.07)}
+.footer-grid{display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;gap:48px}
+.footer-logo{font-family:'Cormorant Garamond',serif;color:white;font-size:26px;font-weight:700;margin-bottom:4px;letter-spacing:-0.01em}
+.footer-sub{font-size:10px;color:rgba(255,255,255,0.3);text-transform:uppercase;letter-spacing:0.12em;font-weight:400}
+.footer-desc{font-size:13px;color:rgba(255,255,255,0.35);line-height:1.7;margin-top:16px;max-width:280px}
+.footer-cert{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.footer-cert-badge{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);color:rgba(255,255,255,0.35);padding:4px 12px;border-radius:3px;font-size:10px;letter-spacing:0.06em}
+footer h4{font-size:10px;font-weight:600;color:rgba(255,255,255,0.45);text-transform:uppercase;letter-spacing:0.14em;margin-bottom:18px}
+footer a{display:block;font-size:13px;color:rgba(255,255,255,0.32);text-decoration:none;margin-bottom:10px;transition:color 0.2s}
+footer a:hover{color:var(--copper-pale)}
+.footer-bottom{padding:22px 0;display:flex;align-items:center;justify-content:space-between}
+.footer-copy{font-size:12px;color:rgba(255,255,255,0.2)}
+.footer-legal{display:flex;gap:24px}
+.footer-legal a{font-size:12px;color:rgba(255,255,255,0.22);margin-bottom:0}
+
+/* ── EQUIPAMENTOS ── */
+.eq-bg{background:var(--cream)}
+.eq-tabs{display:flex;gap:0;margin-bottom:40px;border:1px solid var(--border-mid);border-radius:8px;overflow:hidden;width:fit-content}
+.eq-tab{padding:12px 32px;font-size:13px;font-weight:600;cursor:pointer;border:none;background:transparent;font-family:'Plus Jakarta Sans',sans-serif;color:var(--text-muted);letter-spacing:0.03em;transition:all 0.2s}
+.eq-tab.active{background:var(--forest);color:white}
+.eq-tab:not(.active):hover{background:var(--cream-dark)}
+.eq-panel{display:none}
+.eq-panel.active{display:block}
+.eq-intro{background:white;border:1px solid var(--border-light);border-radius:10px;padding:24px 28px;margin-bottom:32px;display:flex;gap:18px;align-items:flex-start}
+.eq-intro-icon{width:48px;height:48px;min-width:48px;background:rgba(12,43,30,0.07);border-radius:10px;display:flex;align-items:center;justify-content:center}
+.eq-intro-icon i{font-size:26px;color:var(--forest-light)}
+.eq-intro-text h3{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--forest);font-weight:600;margin-bottom:6px}
+.eq-intro-text p{font-size:14px;color:var(--text-muted);line-height:1.7}
+.eq-rdc-bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.eq-rdc{background:rgba(184,115,42,0.1);border:1px solid rgba(184,115,42,0.25);color:var(--copper);padding:3px 12px;border-radius:3px;font-size:11px;font-weight:600;letter-spacing:0.04em}
+.eq-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.eq-category{background:white;border:1px solid var(--border-light);border-radius:10px;overflow:hidden}
+.eq-cat-header{background:var(--forest);padding:16px 20px;display:flex;align-items:center;gap:10px}
+.eq-cat-header i{font-size:20px;color:var(--copper-pale)}
+.eq-cat-header h4{font-size:14px;font-weight:600;color:white}
+.eq-cat-header .eq-cat-law{font-size:10px;color:rgba(255,255,255,0.45);margin-left:auto;letter-spacing:0.06em}
+.eq-items-list{padding:16px 20px;display:flex;flex-direction:column;gap:0}
+.eq-item{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid var(--border-light)}
+.eq-item:last-child{border-bottom:none}
+.eq-item-dot{width:6px;height:6px;min-width:6px;background:var(--emerald);border-radius:50%;margin-top:5px}
+.eq-item-text{font-size:13px;color:var(--text-dark);line-height:1.45}
+.eq-item-text small{display:block;font-size:11px;color:var(--text-muted);margin-top:2px}
+.eq-item-obrig{display:inline-block;background:rgba(27,92,58,0.1);color:var(--forest-light);font-size:10px;padding:1px 8px;border-radius:3px;font-weight:600;margin-left:6px;vertical-align:middle;letter-spacing:0.04em}
+.eq-item-opcional{display:inline-block;background:rgba(184,115,42,0.1);color:var(--copper);font-size:10px;padding:1px 8px;border-radius:3px;font-weight:600;margin-left:6px;vertical-align:middle;letter-spacing:0.04em}
+.eq-legend{display:flex;gap:20px;margin-top:24px;padding:14px 0;border-top:1px solid var(--border-light)}
+.eq-legend-item{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text-muted)}
+.eq-bottom-cta{background:var(--forest);border-radius:10px;padding:28px 32px;margin-top:32px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.eq-bottom-cta p{font-size:15px;color:rgba(255,255,255,0.75);line-height:1.6;max-width:600px}
+.eq-bottom-cta strong{color:white}
+.eq-bottom-cta a{background:var(--copper);color:white;padding:12px 28px;border-radius:5px;text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap;transition:background 0.2s;flex-shrink:0}
+.eq-bottom-cta a:hover{background:var(--copper-light)}
+/* ── RESPONSIVE ── */
+@media(max-width:1000px){
+  .container{padding:0 24px}
+  .hero-inner{grid-template-columns:1fr}
+  .hero-right{display:none}
+  .hero-left{padding:56px 0}
+  .hero h1{font-size:38px}
+  .stats-inner{grid-template-columns:repeat(3,1fr)}
+  .stat-item:nth-child(4),.stat-item:nth-child(5){border-top:1px solid rgba(255,255,255,0.05)}
+  section{padding:60px 0}
+  .services-grid{grid-template-columns:1fr}
+  .leg-grid{grid-template-columns:1fr}
+  .dif-layout{grid-template-columns:1fr}
+  .how-steps{grid-template-columns:1fr 1fr;gap:32px}
+  .how-steps::after{display:none}
+  .nacional-layout{grid-template-columns:1fr}
+  .sobre-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .footer-bottom{flex-direction:column;gap:12px;text-align:center}
+  .eq-grid{grid-template-columns:1fr}
+  .eq-bottom-cta{flex-direction:column}
+  .alert-inner{flex-wrap:wrap}
+  .alert-cta{margin-left:0}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <div class="container">
+    <div class="nav-inner">
+      <a class="nav-logo" href="#">
+        <div class="nav-mark">G</div>
+        <div class="nav-wordmark">
+          <strong>GMSS</strong>
+          <span>Gerenciamento Médico em Serviços de Saúde</span>
+        </div>
+      </a>
+      <div class="nav-links">
+        <a href="#servicos">Serviços</a>
+        <a href="#legislacao">Legislação</a>
+        <a href="#equipamentos">Equipamentos</a>
+        <a href="#diferenciais">Diferenciais</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#contato">Contato</a>
+      </div>
+      <a class="nav-cta" href="#contato">Solicitar Proposta</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<div class="hero">
+  <div class="hero-bg-lines"></div>
+  <div class="hero-grid-pattern"></div>
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-left">
+        <div class="hero-badge">Atuação em Todo o Território Nacional</div>
+        <h1>Gestão Médica<br><em>Especializada</em><br>com Conformidade<br>Regulatória Total</h1>
+        <p class="hero-desc">
+          Gerir uma UTI, um centro cirúrgico ou uma equipe médica no Brasil não é apenas uma questão operacional — é uma obrigação legal rigorosa. A <strong>ANVISA regula cada aspecto dessas unidades</strong>: infraestrutura física, dimensionamento de equipes, protocolos assistenciais, controle de infecções, gestão de resíduos e segurança do paciente.
+        </p>
+        <p class="hero-desc">
+          Instituições que operam fora das normas estão sujeitas a <strong>interdição, multas, processos judiciais e risco direto à vida dos pacientes</strong>. A GMSS foi criada para eliminar esse risco — entregando gestão plena, documentada e 100% aderente à legislação vigente.
+        </p>
+        <div class="hero-rdcs">
+          <p>Conformidade garantida com as principais RDCs</p>
+          <div class="hero-rdcs-list">
+            <span class="rdc-pill">RDC nº 7/2010 — UTI</span>
+            <span class="rdc-pill">RDC nº 36/2013 — Segurança do Paciente</span>
+            <span class="rdc-pill">RDC nº 63/2011 — Serviços de Saúde</span>
+            <span class="rdc-pill">RDC nº 50/2002 — Projetos Físicos</span>
+            <span class="rdc-pill">RDC nº 15/2012 — Centro Cirúrgico</span>
+          </div>
+        </div>
+        <div class="hero-btns">
+          <a class="btn-primary" href="#servicos">Conheça nossa atuação</a>
+          <a class="btn-outline" href="#contato">Falar com especialista</a>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="risk-header">Por que contratar especialistas?</div>
+        <div class="risk-card">
+          <div class="risk-card-head"><i class="ti ti-gavel" aria-hidden="true"></i><strong>Responsabilidade jurídica</strong></div>
+          <p>A ausência de protocolos e registros adequados expõe gestores e diretores a processos administrativos, cíveis e penais em casos de eventos adversos.</p>
+        </div>
+        <div class="risk-card">
+          <div class="risk-card-head"><i class="ti ti-users-group" aria-hidden="true"></i><strong>Dimensionamento de equipes</strong></div>
+          <p>A RDC nº 7/2010 exige rácios específicos de profissionais por leito. Descumprir essa norma invalida a habilitação do serviço junto ao SUS e à ANS.</p>
+        </div>
+        <div class="risk-card">
+          <div class="risk-card-head"><i class="ti ti-shield-off" aria-hidden="true"></i><strong>Segurança do paciente</strong></div>
+          <p>Sem protocolos de segurança formalizados exigidos pela RDC nº 36/2013, a instituição assume passivos imensuráveis em casos de dano ao paciente.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ STATS ══ -->
+<div class="stats-bar">
+  <div class="container">
+    <div class="stats-inner">
+      <div class="stat-item"><div class="stat-num">100%</div><div class="stat-label">Conformidade ANVISA</div></div>
+      <div class="stat-item"><div class="stat-num">24/7</div><div class="stat-label">Suporte Operacional</div></div>
+      <div class="stat-item"><div class="stat-num">5</div><div class="stat-label">RDCs Cobertas</div></div>
+      <div class="stat-item"><div class="stat-num">+10</div><div class="stat-label">Anos de Expertise</div></div>
+      <div class="stat-item"><div class="stat-num">BR</div><div class="stat-label">Atuação Nacional</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ALERTA ══ -->
+<div class="alert-bar">
+  <div class="container">
+    <div class="alert-inner">
+      <div class="alert-icon"><i class="ti ti-clipboard-check" aria-hidden="true"></i></div>
+      <div class="alert-text">
+        <strong>Sua unidade está em conformidade com a legislação da ANVISA?</strong>
+        <p>A GMSS realiza diagnóstico gratuito de aderência regulatória para hospitais, UTIs e centros cirúrgicos. Identifique riscos antes que a vigilância sanitária o faça.</p>
+      </div>
+      <a class="alert-cta" href="#contato">Solicitar diagnóstico gratuito</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SERVIÇOS ══ -->
+<section class="services-bg" id="servicos">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Soluções Integradas</div>
+      <h2>Gestão Plena em Saúde</h2>
+      <p class="section-sub">A GMSS assume a responsabilidade operacional e regulatória de ponta a ponta — do equipamento ao prontuário, da escala médica ao relatório de indicadores. Você foca no paciente, nós cuidamos de todo o resto.</p>
+    </div>
+    <div class="services-grid">
+
+      <!-- UTI -->
+      <div class="service-card">
+        <div class="card-top">
+          <div class="card-top-accent"></div>
+          <div class="card-num">01</div>
+          <div class="card-icon"><i class="ti ti-building-hospital" aria-hidden="true"></i></div>
+          <div class="card-title">Gestão Plena de Unidades de Terapia Intensiva</div>
+          <div class="card-rdcs">
+            <span class="card-rdc">RDC 7/2010</span>
+            <span class="card-rdc">RDC 36/2013</span>
+            <span class="card-rdc">RDC 50/2002</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <p class="card-desc">A RDC nº 7/2010 determina que UTIs devem ter médico intensivista exclusivo 24h, enfermeiro coordenador, técnicos em rácios definidos, equipamentos obrigatórios e protocolos formalizados. A GMSS entrega tudo isso com responsabilidade técnica e gestão documental completa.</p>
+          <div class="card-includes">
+            <h4>O que está incluso</h4>
+            <div class="include-list">
+              <div class="include-item"><i class="ti ti-check" aria-hidden="true"></i>Locação de equipamentos certificados pela ANVISA (monitores, ventiladores, bombas de infusão, desfibriladores)</div>
+              <div class="include-item"><i class="ti ti-check" aria-hidden="true"></i>Mobiliário hospitalar completo (leitos com grades, suportes, armários, bancadas)</div>
+              <div class="include-item"><i class="ti ti-check" aria-hidden="true"></i>Equipe médica 24h: médico intensivista plantonista e coordenador clínico</div>
+              <div class="include-item"><i class="ti ti-check" aria-hidden="true"></i>Mão de obra compatível com RDC nº 7/2010: enfermeiros, técnicos e fisioterapeutas</div>
+              <div class="include-item"><i class="ti ti-check" aria-hidden="true"></i>Gestão de medicamentos e insumos críticos com rastreabilidade</div>
+              <div class="include-item"><i class="ti ti-check" aria-hidden="true"></i>Implantação de protocolos assistenciais e indicadores de qualidade</div>
+            </div>
+          </div>
+          <a class="card-cta" href="#contato">Solicitar proposta personalizada <i class="ti ti-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <!-- CENTRO CIRÚRGICO -->
+      <div class="service-card">
+        <div class="card-top">
+          <div class="card-top-accent"></div>
+          <div class="card-num">02</div>
+          <div class="card-icon"><i class="ti ti-heart-rate-monitor" aria-hidden="true"></i></div>
+          <div class="card-title">Gestão Plena de Centros Cirúrgicos</div>
+          <div class="card-rdcs">
+            <span class="card-rdc">RDC 15/2012</span>
+            <span class="card-rdc">RDC 63/2011</span>
+            <span class="card-rdc">RDC 36/2013</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <p class="card-desc">Centros cirúrgicos exigem infraestrutura rigorosa de controle de infecção (RDC nº 15/2012), rastreabilidade de OPME, qualificação específica de instrumentadores e protocolos de cirurgia segura alinhados à OMS. A GMSS estrutura e opera o CC com total conformidade documental e assistencial.</p>
+          <div class="card-includes">
+            <h4>O que está incluso</h4>
+            <div class="include-list">
+              <div class="include-item"><i class="ti ti-check" aria-hidden="true"></i>Locação de equipamentos da sala cirúrgica (mesa cirúrgica, foco, torre de laparoscopia, eletrocirurgia)</div>
+              <div class="include-item"><i class="ti ti-check" aria-hidden="true"></i>Equipe médica completa: cirurgiões, anestesiologistas e auxiliares</div>
+              <div class="include-item"><i class="ti ti-check" aria-hidden="true"></i>Enfermeiros de centro cirúrgico e técnicos de enfermagem</div>
+              <div class="include-item"><i class="ti ti-check" aria-hidden="true"></i>Instrumentadores cirúrgicos credenciados</div>
+              <div class="include-item"><i class="ti ti-check" aria-hidden="true"></i>Fornecimento e rastreabilidade de OPME conforme legislação</div>
+              <div class="include-item"><i class="ti ti-check" aria-hidden="true"></i>Implantação do checklist de cirurgia segura (OMS / RDC 36/2013)</div>
+            </div>
+          </div>
+          <a class="card-cta" href="#contato">Solicitar proposta personalizada <i class="ti ti-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <!-- MÃO DE OBRA -->
+      <div class="service-card">
+        <div class="card-top">
+          <div class="card-top-accent"></div>
+          <div class="card-num">03</div>
+          <div class="card-icon"><i class="ti ti-stethoscope" aria-hidden="true"></i></div>
+          <div class="card-title">Mão de Obra Médica Especializada</div>
+          <div class="card-rdcs">
+            <span class="card-rdc">CFM Res. 2272/2025</span>
+            <span class="card-rdc">CLT / PJ</span>
+            <span class="card-rdc">Plantão 24/7</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <p class="card-desc">A GMSS disponibiliza profissionais médicos devidamente habilitados, com registro ativo no CRM, para suprir demandas de cobertura em hospitais, UPAs e ambulatórios de especialidades. Todo o processo de seleção, credenciamento e gestão de escalas é realizado por nossa equipe.</p>
+          <div class="card-includes">
+            <h4>O que está incluso</h4>
+            <div class="include-list">
+              <div class="include-item"><i class="ti ti-check" aria-hidden="true"></i>Médicos plantonistas para PS, UPA, pronto-atendimento e internação</div>
+              <div class="include-item"><i class="ti ti-check" aria-hidden="true"></i>Especialistas para ambulatórios: clínica médica, pediatria, ginecologia, ortopedia e demais especialidades</div>
+              <div class="include-item"><i class="ti ti-check" aria-hidden="true"></i>Cobertura de escalas em regime 12/36, 24/48 ou sobreaviso</div>
+              <div class="include-item"><i class="ti ti-check" aria-hidden="true"></i>Gestão completa da escala médica e banco de horas</div>
+              <div class="include-item"><i class="ti ti-check" aria-hidden="true"></i>Credenciamento, verificação de CRM e habilitações junto ao CFM</div>
+              <div class="include-item"><i class="ti ti-check" aria-hidden="true"></i>Substituição imediata em caso de ausência ou imprevisto</div>
+            </div>
+          </div>
+          <a class="card-cta" href="#contato">Solicitar proposta personalizada <i class="ti ti-arrow-right"></i></a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ LEGISLAÇÃO ══ -->
+<section class="leg-bg" id="legislacao">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Marco Regulatório</div>
+      <h2>A Legislação que Rege sua Unidade</h2>
+      <p class="section-sub">Operar sem conhecer — e cumprir — a regulamentação da ANVISA não é uma opção. Conheça as principais normas que impactam diretamente UTIs, centros cirúrgicos e serviços de saúde no Brasil.</p>
+    </div>
+    <div class="leg-grid">
+      <div class="leg-card">
+        <div class="leg-rdc">RDC nº 7/2010</div>
+        <div class="leg-title">Requisitos mínimos para UTIs</div>
+        <p class="leg-desc">A principal norma que regula o funcionamento de Unidades de Terapia Intensiva no Brasil. Estabelece obrigações de infraestrutura, dimensionamento de pessoal e processos assistenciais.</p>
+        <div class="leg-items">
+          <div class="leg-item"><i class="ti ti-point" aria-hidden="true"></i>Médico intensivista com dedicação exclusiva 24h</div>
+          <div class="leg-item"><i class="ti ti-point" aria-hidden="true"></i>1 enfermeiro para cada 10 leitos de UTI</div>
+          <div class="leg-item"><i class="ti ti-point" aria-hidden="true"></i>1 técnico de enfermagem para cada 2 leitos</div>
+          <div class="leg-item"><i class="ti ti-point" aria-hidden="true"></i>Fisioterapeuta exclusivo para UTI</div>
+          <div class="leg-item"><i class="ti ti-point" aria-hidden="true"></i>Equipamentos obrigatórios por leito listados na norma</div>
+        </div>
+      </div>
+      <div class="leg-card">
+        <div class="leg-rdc">RDC nº 36/2013</div>
+        <div class="leg-title">Segurança do Paciente em Serviços de Saúde</div>
+        <p class="leg-desc">Institui ações para a segurança do paciente e melhoria da qualidade nos serviços de saúde. Exige a constituição de um Núcleo de Segurança do Paciente (NSP) em todo serviço de saúde.</p>
+        <div class="leg-items">
+          <div class="leg-item"><i class="ti ti-point" aria-hidden="true"></i>Plano de Segurança do Paciente obrigatório</div>
+          <div class="leg-item"><i class="ti ti-point" aria-hidden="true"></i>Protocolo de identificação do paciente</div>
+          <div class="leg-item"><i class="ti ti-point" aria-hidden="true"></i>Protocolo de cirurgia segura (checklist OMS)</div>
+          <div class="leg-item"><i class="ti ti-point" aria-hidden="true"></i>Notificação de eventos adversos à ANVISA</div>
+          <div class="leg-item"><i class="ti ti-point" aria-hidden="true"></i>Prevenção de quedas e úlceras por pressão</div>
+        </div>
+      </div>
+      <div class="leg-card">
+        <div class="leg-rdc">RDC nº 63/2011</div>
+        <div class="leg-title">Boas Práticas em Serviços de Saúde</div>
+        <p class="leg-desc">Define os requisitos de boas práticas de funcionamento para os serviços de saúde, abrangendo processos de trabalho, gestão de riscos e responsabilidade técnica.</p>
+        <div class="leg-items">
+          <div class="leg-item"><i class="ti ti-point" aria-hidden="true"></i>Responsável técnico legalmente habilitado</div>
+          <div class="leg-item"><i class="ti ti-point" aria-hidden="true"></i>Gerenciamento de resíduos de serviços de saúde</div>
+          <div class="leg-item"><i class="ti ti-point" aria-hidden="true"></i>Controle de infecções relacionadas à assistência à saúde</div>
+          <div class="leg-item"><i class="ti ti-point" aria-hidden="true"></i>Programa de manutenção preventiva de equipamentos</div>
+          <div class="leg-item"><i class="ti ti-point" aria-hidden="true"></i>Gestão documental e registros obrigatórios</div>
+        </div>
+      </div>
+    </div>
+    <div class="leg-alert">
+      <i class="ti ti-alert-circle" aria-hidden="true"></i>
+      <p>A GMSS foi estruturada por especialistas com profundo conhecimento dessas normas. <strong>Cada contrato firmado inclui um plano de conformidade regulatória</strong> documentado, com mapeamento de riscos, responsabilidades técnicas definidas e indicadores de monitoramento contínuo — protegendo juridicamente tanto a contratante quanto os profissionais envolvidos.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ EQUIPAMENTOS ══ -->
+<section class="eq-bg" id="equipamentos">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Locação de Equipamentos Hospitalares</div>
+      <h2>Equipamentos Obrigatórios pela Legislação</h2>
+      <p class="section-sub">A GMSS fornece em regime de locação todos os equipamentos exigidos pela ANVISA para operação legal de UTIs e centros cirúrgicos — eliminando o investimento de capital da instituição e garantindo manutenção, calibração e certificação dentro das normas.</p>
+    </div>
+
+    <div class="eq-tabs">
+      <button class="eq-tab active" onclick="showTab('uti')">UTI — RDC nº 7/2010</button>
+      <button class="eq-tab" onclick="showTab('cc')">Centro Cirúrgico — RDC nº 15/2012</button>
+    </div>
+
+    <!-- PAINEL UTI -->
+    <div class="eq-panel active" id="panel-uti">
+      <div class="eq-intro">
+        <div class="eq-intro-icon"><i class="ti ti-building-hospital" aria-hidden="true"></i></div>
+        <div class="eq-intro-text">
+          <h3>Equipamentos para Unidade de Terapia Intensiva (UTI)</h3>
+          <p>A RDC nº 7/2010 estabelece que cada leito de UTI deve conter equipamentos obrigatórios mínimos, além de equipamentos coletivos disponíveis na unidade. A ausência de qualquer item obrigatório configura irregularidade sujeita à notificação, multa e interdição pela vigilância sanitária. A GMSS fornece 100% do parque tecnológico exigido, com equipamentos certificados, dentro da vida útil e com manutenção preventiva e corretiva incluídas no contrato.</p>
+          <div class="eq-rdc-bar">
+            <span class="eq-rdc">RDC nº 7/2010 — Art. 14 a 18</span>
+            <span class="eq-rdc">RDC nº 63/2011 — Manutenção</span>
+            <span class="eq-rdc">RDC nº 50/2002 — Planta física</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="eq-grid">
+
+        <div class="eq-category">
+          <div class="eq-cat-header">
+            <i class="ti ti-activity" aria-hidden="true"></i>
+            <h4>Monitorização</h4>
+            <span class="eq-cat-law">Por leito</span>
+          </div>
+          <div class="eq-items-list">
+            <div class="eq-item"><div class="eq-item-dot"></div><div class="eq-item-text">Monitor multiparamétrico <span class="eq-item-obrig">Obrigatório</span><small>ECG, SpO₂, pressão arterial invasiva e não invasiva, frequência respiratória e temperatura</small></div></div>
+            <div class="eq-item"><div class="eq-item-dot"></div><div class="eq-item-text">Oxímetro de pulso <span class="eq-item-obrig">Obrigatório</span><small>Monitorização contínua da saturação periférica de oxigênio</small></div></div>
+            <div class="eq-item"><div class="eq-item-dot"></div><div class="eq-item-text">Capnógrafo <span class="eq-item-obrig">Obrigatório</span><small>Monitorização do CO₂ expirado em pacientes em ventilação mecânica</small></div></div>
+            <div class="eq-item"><div class="eq-item-dot"></div><div class="eq-item-text">Monitor de pressão venosa central (PVC) <span class="eq-item-opcional">Complementar</span></div></div>
+            <div class="eq-item"><div class="eq-item-dot"></div><div class="eq-item-text">Monitor de débito cardíaco <span class="eq-item-opcional">Complementar</span><small>Cateter de Swan-Ganz ou método não invasivo</small></div></div>
+            <div class="eq-item"><div class="eq-item-dot"></div><div class="eq-item-text">Eletrocardiograma de 12 derivações (ECG) <span class="eq-item-obrig">Obrigatório</span><small>Disponível na unidade — não necessariamente por leito</small></div></div>
+          </div>
+        </div>
+
+        <div class="eq-category">
+          <div class="eq-cat-header">
+            <i class="ti ti-lungs" aria-hidden="true"></i>
+            <h4>Ventilação e Oxigenoterapia</h4>
+            <span class="eq-cat-law">Por leito</span>
+          </div>
+          <div class="eq-items-list">
+            <div class="eq-item"><div class="eq-item-dot"></div><div class="eq-item-text">Ventilador mecânico microprocessado <span class="eq-item-obrig">Obrigatório</span><small>Modos ventilatórios: VCV, PCV, SIMV, PSV, CPAP e NIV; compatível com ventilação protetora</small></div></div>
+            <div class="eq-item"><div class="eq-item-dot"></div><div class="eq-item-text">Régua de gases com saídas de O₂, ar comprimido medicinal e vácuo <span class="eq-item-obrig">Obrigatório</span><small>Mínimo de 2 saídas de O₂ e 1 de vácuo por leito (RDC 50/2002)</small></div></div>
+            <div class="eq-item"><div class="eq-item-dot"></div><div class="eq-item-text">Umidificador aquecido para ventilação mecânica <span class="eq-item-obrig">Obrigatório</span></div></div>
+            <div class="eq-item"><div class="eq-item-dot"></div><div class="eq-item-text">Ventilação não invasiva (VNI) — máscara BiPAP/CPAP <span class="eq-item-obrig">Obrigatório</span></div></div>
+            <div class="eq-item"><div class="eq-item-dot"></div><div class="eq-item-text">Oxigênio suplementar por máscara e cateter nasal <span class="eq-item-obrig">Obrigatório</span></div></div>
+            <div class="eq-item"><div class="eq-item-dot"></div><div class="eq-item-text">Aspirador de secreção a vácuo <span class="eq-item-obrig">Obrigatório</span></div></div>
+          </div>
+        </div>
+
+        <div class="eq-category">
+          <div class="eq-cat-header">
+            <i class="ti ti-syringe" aria-hidden="true"></i>
+            <h4>Administração de Medicamentos</h4>
+            <span class="eq-cat-law">Por leito</span>
+          </div>
+          <div class="eq-items-list">
+            <div class="eq-item"><div class="eq-item-dot"></div><div class="eq-item-text">Bomba de infusão volumétrica <span class="eq-item-obrig">Obrigatório</span><small>Mínimo 2 por leito; infusão contínua de drogas vasoativas, sedativos e antibióticos</small></div></div>
+            <div class="eq-item"><div class="eq-item-dot"></div><div class="eq-item-text">Seringa infusora (bomba de seringa) <span class="eq-item-obrig">Obrigatório</span><small>Mínimo 2 por leito; controle preciso de vasopressores e analgésicos</small></div></div>
+            <div class="eq-item"><div class="eq-item-dot"></div><div class="eq-item-text">Suporte de soro com rodízio e altura regulável <span class="eq-item-obrig">Obrigatório</span></div></div>
+            <div class="eq-item"><div class="eq-item-dot"></div><div class="eq-item-text">Sistema de bomba para nutrição enteral <span class="eq-item-obrig">Obrigatório</span></div></div>
+            <div class="eq-item"><div class="eq-item-dot"></div><div class="eq-item-text">Bomba de PCA (analgesia controlada pelo paciente) <span class="eq-item-opcional">Complementar</span></div></div>
+          </div>
+        </div>
+
+        <div class="eq-category">
+          <div class="eq-cat-header">
+            <i class="ti ti-heart-bolt" aria-hidden="true"></i>
+            <h4>Emergência Cardiovascular</h4>
+            <span class="eq-cat-law">Por unidade</span>
+          </div>
+          <div class="eq-items-list">
+            <div class="eq-item"><div class="eq-item-dot"></div><div class="eq-item-text">Desfibrilador / Cardioversor bifásico <span class="eq-item-obrig">Obrigatório</span><small>Com capacidade de cardioversão sincronizada e monitorização de ECG integrada</small></div></div>
+            <div class="eq-item"><div class="eq-item-dot"></div><div class="eq-item-text">Marcapasso externo transcutâneo <span class="eq-item-obrig">Obrigatório</span></div></div>
+            <div class="eq-item"><div class="eq-item-dot"></div><div class="eq-item-text">Carro de emergência (carrinho de parada) <span class="eq-item-obrig">Obrigatório</span><small>Com desfibrilador, laringoscópio, tubos endotraqueais, medicamentos para RCP</small></div></div>
+            <div class="eq-item"><div class="eq-item-dot"></div><div class="eq-item-text">Dispositivo de compressão torácica mecânica (LUCAS / AutoPulse) <span class="eq-item-opcional">Complementar</span></div></div>
+            <div class="eq-item"><div class="eq-item-dot"></div><div class="eq-item-text">Balão intra-aórtico de contrapulsação (BIAC) <span class="eq-item-opcional">UTI Coronariana</span></div></div>
+          </div>
+        </div>
+
+        <div class="eq-category">
+          <div class="eq-cat-header">
+            <i class="ti ti-bed" aria-hidden="true"></i>
+            <h4>Mobiliário e Infraestrutura do Leito</h4>
+            <span class="eq-cat-law">Por leito</span>
+          </div>
+          <div class="eq-items-list">
+            <div class="eq-item"><div class="eq-item-dot"></div><div class="eq-item-text">Leito hospitalar regulável com grades laterais e posição Trendelenburg <span class="eq-item-obrig">Obrigatório</span><small>Cabeceira removível para acesso durante RCP</small></div></div>
+            <div class="eq-item"><div class="eq-item-dot"></div><div class="eq-item-text">Colchão com sistema de alternância de pressão (prevenção de UPP) <span class="eq-item-obrig">Obrigatório</span></div></div>
+            <div class="eq-item"><div class="eq-item-dot"></div><div class="eq-item-text">Mesa de cabeceira hospitalar com bandeja extensível <span class="eq-item-obrig">Obrigatório</span></div></div>
+            <div class="eq-item"><div class="eq-item-dot"></div><div class="eq-item-text">Suporte para cabeceira e braço articulado para monitor <span class="eq-item-obrig">Obrigatório</span></div></div>
+            <div class="eq-item"><div class="eq-item-dot"></div><div class="eq-item-text">Armário de cabeceira com controle de acesso <span class="eq-item-obrig">Obrigatório</span></div></div>
+          </div>
+        </div>
+
+        <div class="eq-category">
+          <div class="eq-cat-header">
+            <i class="ti ti-microscope" aria-hidden="true"></i>
+            <h4>Diagnóstico e Suporte Avançado</h4>
+            <span class="eq-cat-law">Por unidade</span>
+          </div>
+          <div class="eq-items-list">
+            <div class="eq-item"><div class="eq-item-dot"></div><div class="eq-item-text">Aparelho de ultrassom portátil (ponto de cuidado — POCUS) <span class="eq-item-obrig">Obrigatório</span><small>Essencial para acesso vascular guiado, ecocardiografia à beira leito e avaliação pulmonar</small></div></div>
+            <div class="eq-item"><div class="eq-item-dot"></div><div class="eq-item-text">Aparelho de Raio-X portátil digital <span class="eq-item-obrig">Obrigatório</span><small>Para avaliação à beira leito sem transporte do paciente crítico</small></div></div>
+            <div class="eq-item"><div class="eq-item-dot"></div><div class="eq-item-text">Gasômetro / Analisador de gases arteriais (ponto de cuidado) <span class="eq-item-obrig">Obrigatório</span></div></div>
+            <div class="eq-item"><div class="eq-item-dot"></div><div class="eq-item-text">Terapia de substituição renal contínua (CRRT) — hemodiálise <span class="eq-item-opcional">Complementar</span></div></div>
+            <div class="eq-item"><div class="eq-item-dot"></div><div class="eq-item-text">Fibrobroncoscópio flexível <span class="eq-item-opcional">Complementar</span></div></div>
+            <div class="eq-item"><div class="eq-item-dot"></div><div class="eq-item-text">Equipamento para termodiluição / débito cardíaco (PiCCO / Swan-Ganz) <span class="eq-item-opcional">Complementar</span></div></div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="eq-legend">
+        <div class="eq-legend-item"><span class="eq-item-obrig">Obrigatório</span> Exigido pela RDC nº 7/2010 — ausência configura infração sanitária</div>
+        <div class="eq-legend-item"><span class="eq-item-opcional">Complementar</span> Recomendado por boas práticas clínicas e protocolos de qualidade</div>
+      </div>
+      <div class="eq-bottom-cta">
+        <p><strong>A GMSS fornece 100% dos equipamentos listados em regime de locação</strong>, com manutenção preventiva e corretiva, rastreabilidade de certificações e substituição imediata em caso de falha — sem nenhum investimento de capital da instituição.</p>
+        <a href="#contato">Solicitar proposta de locação</a>
+      </div>
+    </div>
+
+    <!-- PAINEL CENTRO CIRÚRGICO -->
+    <div class="eq-panel" id="panel-cc">
+      <div class="eq-intro">
+        <div class="eq-intro-icon"><i class="ti ti-heart-rate-monitor" aria-hidden="true"></i></div>
+        <div class="eq-intro-text">
+          <h3>Equipamentos para Centro Cirúrgico (CC)</h3>
+          <p>A estruturação de um centro cirúrgico no Brasil é regulada principalmente pela RDC nº 15/2012 (processamento de produtos para saúde), RDC nº 50/2002 (projetos físicos) e pelas resoluções do CFM e COFEN referentes às equipes. O parque tecnológico do CC deve ser dimensionado conforme a complexidade dos procedimentos realizados. A GMSS fornece todo o equipamento necessário com certificação e manutenção incluídas.</p>
+          <div class="eq-rdc-bar">
+            <span class="eq-rdc">RDC nº 15/2012 — Processamento de Produtos</span>
+            <span class="eq-rdc">RDC nº 50/2002 — Planta Física CC</span>
+            <span class="eq-rdc">RDC nº 63/2011 — Boas Práticas</span>
+            <span class="eq-rdc">RDC nº 36/2013 — Segurança Cirúrgica</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="eq-grid">
+
+        <div class="eq-category">
+          <div class="eq-cat-header">
+            <i class="ti ti-armchair" aria-hidden="true"></i>
+            <h4>Mesa e Iluminação Cirúrgica</h4>
+            <span class="eq-cat-law">Por sala</span>
+          </div>
+          <div class="eq-items-list">
+            <div class="eq-item"><div class="eq-item-dot"></div><div class="eq-item-text">Mesa cirúrgica articulada eletro-hidráulica <span class="eq-item-obrig">Obrigatório</span><small>Posicionamentos: decúbito dorsal, lateral, ventral, litotomia, Trendelenburg e anti-Trendelenburg</small></div></div>
+            <div class="eq-item"><div class="eq-item-dot"></div><div class="eq-item-text">Foco cirúrgico de teto com dupla cúpula (LED) <span class="eq-item-obrig">Obrigatório</span><small>Iluminação sem sombra, intensidade e campo reguláveis — exigência da RDC 50/2002</small></div></div>
+            <div class="eq-item"><div class="eq-item-dot"></div><div class="eq-item-text">Foco auxiliar portátil (LED de chão) <span class="eq-item-obrig">Obrigatório</span></div></div>
+            <div class="eq-item"><div class="eq-item-dot"></div><div class="eq-item-text">Suportes para acessórios e posicionadores cirúrgicos <span class="eq-item-obrig">Obrigatório</span><small>Suportes de pernas, braços, cabeça, coxins e fixadores</small></div></div>
+          </div>
+        </div>
+
+        <div class="eq-category">
+          <div class="eq-cat-header">
+            <i class="ti ti-lungs" aria-hidden="true"></i>
+            <h4>Anestesia e Monitorização Intraoperatória</h4>
+            <span class="eq-cat-law">Por sala</span>
+          </div>
+          <div class="eq-items-list">
+            <div class="eq-item"><div class="eq-item-dot"></div><div class="eq-item-text">Aparelho de anestesia com ventilador integrado <span class="eq-item-obrig">Obrigatório</span><small>Com vaporizadores calibrados para agentes voláteis (isoflurano, sevoflurano, desflurano)</small></div></div>
+            <div class="eq-item"><div class="eq-item-dot"></div><div class="eq-item-text">Monitor multiparamétrico de anestesia <span class="eq-item-obrig">Obrigatório</span><small>ECG, SpO₂, PANI, EtCO₂ (capnografia), temperatura, concentração de agentes inalatórios</small></div></div>
+            <div class="eq-item"><div class="eq-item-dot"></div><div class="eq-item-text">Monitor de bloqueio neuromuscular (TOF — Train of Four) <span class="eq-item-obrig">Obrigatório</span></div></div>
+            <div class="eq-item"><div class="eq-item-dot"></div><div class="eq-item-text">Monitor de profundidade anestésica (BIS — Índice Bispectral) <span class="eq-item-opcional">Complementar</span></div></div>
+            <div class="eq-item"><div class="eq-item-dot"></div><div class="eq-item-text">Neuromonitoramento intraoperatório (PESS, PEM, EMG) <span class="eq-item-opcional">Cirurgias neurológicas/coluna</span></div></div>
+            <div class="eq-item"><div class="eq-item-dot"></div><div class="eq-item-text">Ecocardiografia transesofágica intraoperatória (ETE) <span class="eq-item-opcional">Cirurgia cardíaca</span></div></div>
+          </div>
+        </div>
+
+        <div class="eq-category">
+          <div class="eq-cat-header">
+            <i class="ti ti-bolt" aria-hidden="true"></i>
+            <h4>Eletrocirurgia e Energia</h4>
+            <span class="eq-cat-law">Por sala</span>
+          </div>
+          <div class="eq-items-list">
+            <div class="eq-item"><div class="eq-item-dot"></div><div class="eq-item-text">Bisturi elétrico (eletrocautério monopolar e bipolar) <span class="eq-item-obrig">Obrigatório</span><small>Com monitorização de contato da placa dispersiva — prevenção de queimadura elétrica</small></div></div>
+            <div class="eq-item"><div class="eq-item-dot"></div><div class="eq-item-text">Bisturi ultrassônico (Harmonic Scalpel) <span class="eq-item-opcional">Complementar</span><small>Dissecção e hemostasia com mínima propagação de calor</small></div></div>
+            <div class="eq-item"><div class="eq-item-dot"></div><div class="eq-item-text">Sistema de energia avançado (LigaSure / Thunderbeat) <span class="eq-item-opcional">Complementar</span><small>Selagem e corte de vasos de até 7mm</small></div></div>
+            <div class="eq-item"><div class="eq-item-dot"></div><div class="eq-item-text">Laser cirúrgico (CO₂, Holmium, KTP) <span class="eq-item-opcional">Por especialidade</span></div></div>
+            <div class="eq-item"><div class="eq-item-dot"></div><div class="eq-item-text">Sistema de radiofrequência (ablação) <span class="eq-item-opcional">Urologia / Oncologia</span></div></div>
+          </div>
+        </div>
+
+        <div class="eq-category">
+          <div class="eq-cat-header">
+            <i class="ti ti-camera" aria-hidden="true"></i>
+            <h4>Videocirurgia e Endoscopia</h4>
+            <span class="eq-cat-law">Por sala / Por especialidade</span>
+          </div>
+          <div class="eq-items-list">
+            <div class="eq-item"><div class="eq-item-dot"></div><div class="eq-item-text">Torre de videolaparoscopia HD/4K <span class="eq-item-obrig">Obrigatório para CC com acesso mínimo</span><small>Câmera, processador de imagem, monitor cirúrgico, fonte de luz LED</small></div></div>
+            <div class="eq-item"><div class="eq-item-dot"></div><div class="eq-item-text">Insuflador de CO₂ eletrônico (com aquecimento de gás) <span class="eq-item-obrig">Obrigatório</span></div></div>
+            <div class="eq-item"><div class="eq-item-dot"></div><div class="eq-item-text">Laparoscópio rígido (0°, 30°, 45°) — diâmetros 5mm e 10mm <span class="eq-item-obrig">Obrigatório</span></div></div>
+            <div class="eq-item"><div class="eq-item-dot"></div><div class="eq-item-text">Toracoscópio / Mediastinoscópio <span class="eq-item-opcional">Cirurgia torácica</span></div></div>
+            <div class="eq-item"><div class="eq-item-dot"></div><div class="eq-item-text">Artroscópio (joelho, ombro, quadril) <span class="eq-item-opcional">Ortopedia</span></div></div>
+            <div class="eq-item"><div class="eq-item-dot"></div><div class="eq-item-text">Torre de histeroscopia cirúrgica <span class="eq-item-opcional">Ginecologia</span></div></div>
+            <div class="eq-item"><div class="eq-item-dot"></div><div class="eq-item-text">Nefrolitotriptor / Ureteroscópio flexível <span class="eq-item-opcional">Urologia</span></div></div>
+          </div>
+        </div>
+
+        <div class="eq-category">
+          <div class="eq-cat-header">
+            <i class="ti ti-first-aid-kit" aria-hidden="true"></i>
+            <h4>Segurança e Emergência Intraoperatória</h4>
+            <span class="eq-cat-law">Por sala / Por unidade</span>
+          </div>
+          <div class="eq-items-list">
+            <div class="eq-item"><div class="eq-item-dot"></div><div class="eq-item-text">Desfibrilador / Cardioversor bifásico externo <span class="eq-item-obrig">Obrigatório</span></div></div>
+            <div class="eq-item"><div class="eq-item-dot"></div><div class="eq-item-text">Carro de anestesia difícil (videolaringoscópio, fiberscópio) <span class="eq-item-obrig">Obrigatório</span><small>Com videolaringoscópio (GlideScope / C-MAC) e máscara laríngea de vias aéreas difíceis</small></div></div>
+            <div class="eq-item"><div class="eq-item-dot"></div><div class="eq-item-text">Aquecedor de fluidos e mantas de aquecimento (Bair Hugger) <span class="eq-item-obrig">Obrigatório</span><small>Prevenção de hipotermia perioperatória — recomendação da RDC 36/2013</small></div></div>
+            <div class="eq-item"><div class="eq-item-dot"></div><div class="eq-item-text">Aspirador cirúrgico de alto fluxo <span class="eq-item-obrig">Obrigatório</span></div></div>
+            <div class="eq-item"><div class="eq-item-dot"></div><div class="eq-item-text">Cell Saver (recuperador de sangue intraoperatório) <span class="eq-item-opcional">Cirurgia cardíaca/ortopédica</span></div></div>
+            <div class="eq-item"><div class="eq-item-dot"></div><div class="eq-item-text">Máquina de circulação extracorpórea (CEC) <span class="eq-item-opcional">Cirurgia cardíaca</span></div></div>
+          </div>
+        </div>
+
+        <div class="eq-category">
+          <div class="eq-cat-header">
+            <i class="ti ti-scan" aria-hidden="true"></i>
+            <h4>Diagnóstico por Imagem Intraoperatório</h4>
+            <span class="eq-cat-law">Por unidade</span>
+          </div>
+          <div class="eq-items-list">
+            <div class="eq-item"><div class="eq-item-dot"></div><div class="eq-item-text">Arco cirúrgico (intensificador de imagem / fluoroscopia) <span class="eq-item-obrig">Obrigatório para ortopedia e vascular</span><small>Imagem em tempo real para implantes, parafusos e catéteres</small></div></div>
+            <div class="eq-item"><div class="eq-item-dot"></div><div class="eq-item-text">Ultrassom intraoperatório portátil <span class="eq-item-opcional">Complementar</span><small>Avaliação de margens em cirurgia oncológica e guia de acesso vascular</small></div></div>
+            <div class="eq-item"><div class="eq-item-dot"></div><div class="eq-item-text">Microscópio cirúrgico (neurocirurgia, microcirurgia) <span class="eq-item-opcional">Por especialidade</span></div></div>
+            <div class="eq-item"><div class="eq-item-dot"></div><div class="eq-item-text">Sistema de navegação cirúrgica (neuronavegação) <span class="eq-item-opcional">Neurocirurgia</span></div></div>
+            <div class="eq-item"><div class="eq-item-dot"></div><div class="eq-item-text">TC intraoperatória (iCT) <span class="eq-item-opcional">Neurocirurgia de alta complexidade</span></div></div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="eq-legend">
+        <div class="eq-legend-item"><span class="eq-item-obrig">Obrigatório</span> Exigido pelas RDCs aplicáveis ao CC — ausência configura infração sanitária</div>
+        <div class="eq-legend-item"><span class="eq-item-opcional">Complementar</span> Equipamento específico por especialidade ou porte cirúrgico</div>
+      </div>
+      <div class="eq-bottom-cta">
+        <p><strong>A GMSS monta o parque tecnológico completo do seu centro cirúrgico em regime de locação</strong>, com equipamentos certificados pela ANVISA, dentro da vida útil, com manutenção preventiva programada e rastreabilidade de todos os registros — sem CAPEX para a instituição.</p>
+        <a href="#contato">Solicitar proposta de locação</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ COMO FUNCIONA ══ -->
+<section class="how-bg">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Processo</div>
+      <h2>Como a GMSS atua</h2>
+      <p class="section-sub">Do diagnóstico inicial à operação plena, nosso processo garante uma implantação segura, documentada e sem interrupção das atividades assistenciais.</p>
+    </div>
+    <div class="how-steps">
+      <div class="step-item">
+        <div class="step-circle">
+          <i class="ti ti-search" aria-hidden="true"></i>
+          <div class="step-num">1</div>
+        </div>
+        <h3>Diagnóstico Regulatório</h3>
+        <p>Auditoria inicial de conformidade: mapeamos lacunas em relação às RDCs, riscos operacionais e passivos existentes na unidade.</p>
+      </div>
+      <div class="step-item">
+        <div class="step-circle">
+          <i class="ti ti-layout-board" aria-hidden="true"></i>
+          <div class="step-num">2</div>
+        </div>
+        <h3>Plano de Implantação</h3>
+        <p>Elaboramos proposta técnica personalizada com escopo, cronograma, equipes, equipamentos, protocolos e indicadores de desempenho.</p>
+      </div>
+      <div class="step-item">
+        <div class="step-circle">
+          <i class="ti ti-settings" aria-hidden="true"></i>
+          <div class="step-num">3</div>
+        </div>
+        <h3>Estruturação e Ativação</h3>
+        <p>Instalação de equipamentos, mobilização de equipes, treinamentos, implantação de protocolos e regularização documental junto à ANVISA.</p>
+      </div>
+      <div class="step-item">
+        <div class="step-circle">
+          <i class="ti ti-chart-arrows-vertical" aria-hidden="true"></i>
+          <div class="step-num">4</div>
+        </div>
+        <h3>Gestão Contínua e Indicadores</h3>
+        <p>Monitoramento de KPIs assistenciais e regulatórios, relatórios periódicos e atualização permanente diante de novas exigências normativas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ DIFERENCIAIS ══ -->
+<section class="dif-bg" id="diferenciais">
+  <div class="container">
+    <div class="dif-layout">
+      <div>
+        <div class="section-tag">Por que a GMSS</div>
+        <div class="dif-side-title">Especialistas onde a maioria improvisa</div>
+        <p class="dif-side-p">A gestão hospitalar no Brasil é frequentemente delegada a profissionais sem formação específica em legislação sanitária, gestão de riscos ou operações críticas. O resultado é uma combinação perigosa: serviços fora das normas, equipes mal dimensionadas e passivos jurídicos acumulando silenciosamente.</p>
+        <p class="dif-side-p">A GMSS nasce para resolver esse problema com profissionalismo. Nossa equipe une médicos especialistas, gestores hospitalares e advogados com expertise em direito sanitário — cobrindo cada aspecto da operação de saúde com rigor técnico e respaldo jurídico.</p>
+        <a class="dif-side-cta" href="#contato">Falar com nosso time <i class="ti ti-arrow-right"></i></a>
+      </div>
+      <div class="dif-grid">
+        <div class="dif-card">
+          <div class="dif-icon"><i class="ti ti-certificate" aria-hidden="true"></i></div>
+          <h3>Conformidade regulatória garantida</h3>
+          <p>Operação 100% aderente às RDCs vigentes, com plano de conformidade documentado e monitoramento contínuo.</p>
+        </div>
+        <div class="dif-card">
+          <div class="dif-icon"><i class="ti ti-users" aria-hidden="true"></i></div>
+          <h3>Equipes qualificadas e credenciadas</h3>
+          <p>Seleção, credenciamento e gestão de todos os profissionais — médicos, enfermeiros, técnicos e instrumentadores.</p>
+        </div>
+        <div class="dif-card">
+          <div class="dif-icon"><i class="ti ti-package" aria-hidden="true"></i></div>
+          <h3>Solução 360° integrada</h3>
+          <p>Equipamento, mobiliário, mão de obra, medicamentos e protocolos — um único contrato, uma única responsabilidade.</p>
+        </div>
+        <div class="dif-card">
+          <div class="dif-icon"><i class="ti ti-clock-24" aria-hidden="true"></i></div>
+          <h3>Suporte operacional ininterrupto</h3>
+          <p>Equipe de gestão disponível 24 horas por dia, 7 dias por semana, para garantir continuidade operacional sem falhas.</p>
+        </div>
+        <div class="dif-card">
+          <div class="dif-icon"><i class="ti ti-file-description" aria-hidden="true"></i></div>
+          <h3>Gestão documental e jurídica</h3>
+          <p>Toda a documentação regulatória organizada, atualizada e disponível para inspeções da vigilância sanitária a qualquer momento.</p>
+        </div>
+        <div class="dif-card">
+          <div class="dif-icon"><i class="ti ti-chart-line" aria-hidden="true"></i></div>
+          <h3>Indicadores e relatórios periódicos</h3>
+          <p>KPIs assistenciais e operacionais monitorados continuamente, com relatórios mensais entregues à direção da instituição.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ ATUAÇÃO NACIONAL ══ -->
+<section style="background:var(--forest);padding:96px 0;overflow:hidden;position:relative" id="nacional">
+  <div style="position:absolute;inset:0;opacity:0.022;background-image:linear-gradient(rgba(255,255,255,0.6) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.6) 1px,transparent 1px);background-size:48px 48px;pointer-events:none"></div>
+  <div class="container">
+
+    <div style="text-align:center;margin-bottom:64px;position:relative;z-index:1">
+      <div class="section-tag" style="color:var(--copper-pale)">Cobertura</div>
+      <h2 style="color:white;font-family:'Cormorant Garamond',serif;font-size:42px;margin-top:8px;letter-spacing:-0.02em">Presença Nacional</h2>
+      <p style="color:rgba(255,255,255,0.5);font-size:15px;margin-top:12px;max-width:520px;margin-left:auto;margin-right:auto;line-height:1.75">A GMSS atua em todo o território brasileiro — levando gestão médica especializada e conformidade regulatória onde sua instituição precisar.</p>
+    </div>
+
+    <!-- ARTE NACIONAL -->
+    <div style="position:relative;z-index:1">
+      <svg viewBox="0 0 1100 420" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block">
+        <defs>
+          <radialGradient id="rg1" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#F0C88A" stop-opacity="0.18"/>
+            <stop offset="100%" stop-color="#F0C88A" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="rg2" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#2BA862" stop-opacity="0.15"/>
+            <stop offset="100%" stop-color="#2BA862" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="glow">
+            <feGaussianBlur stdDeviation="3" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+
+        <!-- Linha horizontal base -->
+        <line x1="60" y1="210" x2="1040" y2="210" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+
+        <!-- ── NODOS DAS REGIÕES ── -->
+
+        <!-- NORTE -->
+        <ellipse cx="160" cy="210" rx="52" ry="52" fill="url(#rg2)" />
+        <circle cx="160" cy="210" r="38" fill="rgba(27,92,58,0.35)" stroke="rgba(43,168,98,0.3)" stroke-width="1"/>
+        <circle cx="160" cy="210" r="28" fill="#143826" stroke="rgba(43,168,98,0.5)" stroke-width="1.5"/>
+        <text x="160" y="205" text-anchor="middle" font-family="'Plus Jakarta Sans',sans-serif" font-size="10" fill="rgba(240,200,138,0.6)" font-weight="600" letter-spacing="1.5">NORTE</text>
+        <text x="160" y="220" text-anchor="middle" font-family="'Cormorant Garamond',serif" font-size="13" fill="rgba(255,255,255,0.5)">AM · PA · RO</text>
+        <text x="160" y="233" text-anchor="middle" font-family="'Cormorant Garamond',serif" font-size="11" fill="rgba(255,255,255,0.3)">AC · RR · AP · TO</text>
+
+        <!-- NORDESTE -->
+        <ellipse cx="360" cy="210" rx="58" ry="58" fill="url(#rg2)" />
+        <circle cx="360" cy="210" r="44" fill="rgba(27,92,58,0.35)" stroke="rgba(43,168,98,0.3)" stroke-width="1"/>
+        <circle cx="360" cy="210" r="34" fill="#143826" stroke="rgba(43,168,98,0.5)" stroke-width="1.5"/>
+        <text x="360" y="203" text-anchor="middle" font-family="'Plus Jakarta Sans',sans-serif" font-size="10" fill="rgba(240,200,138,0.6)" font-weight="600" letter-spacing="1.5">NORDESTE</text>
+        <text x="360" y="218" text-anchor="middle" font-family="'Cormorant Garamond',serif" font-size="13" fill="rgba(255,255,255,0.5)">BA · CE · PE · MA</text>
+        <text x="360" y="231" text-anchor="middle" font-family="'Cormorant Garamond',serif" font-size="11" fill="rgba(255,255,255,0.3)">PI · RN · PB · AL · SE</text>
+
+        <!-- CENTRO-OESTE -->
+        <ellipse cx="550" cy="210" rx="48" ry="48" fill="url(#rg2)" />
+        <circle cx="550" cy="210" r="36" fill="rgba(27,92,58,0.35)" stroke="rgba(43,168,98,0.3)" stroke-width="1"/>
+        <circle cx="550" cy="210" r="26" fill="#143826" stroke="rgba(43,168,98,0.5)" stroke-width="1.5"/>
+        <text x="550" y="204" text-anchor="middle" font-family="'Plus Jakarta Sans',sans-serif" font-size="9" fill="rgba(240,200,138,0.6)" font-weight="600" letter-spacing="1">CENTRO-OESTE</text>
+        <text x="550" y="218" text-anchor="middle" font-family="'Cormorant Garamond',serif" font-size="12" fill="rgba(255,255,255,0.5)">MT · MS · GO · DF</text>
+
+        <!-- SUDESTE -->
+        <ellipse cx="750" cy="210" rx="64" ry="64" fill="url(#rg1)" />
+        <circle cx="750" cy="210" r="50" fill="rgba(184,115,42,0.2)" stroke="rgba(240,200,138,0.35)" stroke-width="1.5"/>
+        <circle cx="750" cy="210" r="38" fill="#1a3520" stroke="rgba(240,200,138,0.6)" stroke-width="2"/>
+        <text x="750" y="200" text-anchor="middle" font-family="'Plus Jakarta Sans',sans-serif" font-size="10" fill="rgba(240,200,138,0.9)" font-weight="600" letter-spacing="1.5">SUDESTE</text>
+        <text x="750" y="216" text-anchor="middle" font-family="'Cormorant Garamond',serif" font-size="14" fill="rgba(255,255,255,0.7)" font-weight="600">SP · RJ · MG · ES</text>
+        <text x="750" y="231" text-anchor="middle" font-family="'Plus Jakarta Sans',sans-serif" font-size="9" fill="rgba(240,200,138,0.5)">Sede — São Paulo</text>
+        <!-- Halo externo destaque sede -->
+        <circle cx="750" cy="210" r="56" fill="none" stroke="rgba(240,200,138,0.1)" stroke-width="1" stroke-dasharray="4,6"/>
+
+        <!-- SUL -->
+        <ellipse cx="940" cy="210" rx="50" ry="50" fill="url(#rg2)" />
+        <circle cx="940" cy="210" r="37" fill="rgba(27,92,58,0.35)" stroke="rgba(43,168,98,0.3)" stroke-width="1"/>
+        <circle cx="940" cy="210" r="27" fill="#143826" stroke="rgba(43,168,98,0.5)" stroke-width="1.5"/>
+        <text x="940" y="205" text-anchor="middle" font-family="'Plus Jakarta Sans',sans-serif" font-size="10" fill="rgba(240,200,138,0.6)" font-weight="600" letter-spacing="1.5">SUL</text>
+        <text x="940" y="220" text-anchor="middle" font-family="'Cormorant Garamond',serif" font-size="13" fill="rgba(255,255,255,0.5)">PR · SC · RS</text>
+
+        <!-- ── CONECTORES ENTRE REGIÕES ── -->
+        <!-- Norte → Nordeste -->
+        <line x1="198" y1="210" x2="316" y2="210" stroke="rgba(240,200,138,0.18)" stroke-width="1.5" stroke-dasharray="5,4"/>
+        <circle cx="257" cy="210" r="2.5" fill="rgba(240,200,138,0.3)"/>
+        <!-- Nordeste → Centro-Oeste -->
+        <line x1="394" y1="210" x2="514" y2="210" stroke="rgba(240,200,138,0.18)" stroke-width="1.5" stroke-dasharray="5,4"/>
+        <circle cx="454" cy="210" r="2.5" fill="rgba(240,200,138,0.3)"/>
+        <!-- Centro-Oeste → Sudeste -->
+        <line x1="576" y1="210" x2="700" y2="210" stroke="rgba(240,200,138,0.25)" stroke-width="1.5" stroke-dasharray="5,4"/>
+        <circle cx="638" cy="210" r="2.5" fill="rgba(240,200,138,0.4)"/>
+        <!-- Sudeste → Sul -->
+        <line x1="800" y1="210" x2="903" y2="210" stroke="rgba(240,200,138,0.25)" stroke-width="1.5" stroke-dasharray="5,4"/>
+        <circle cx="851" cy="210" r="2.5" fill="rgba(240,200,138,0.4)"/>
+
+        <!-- ── ARCOS DECORATIVOS SUPERIORES ── -->
+        <path d="M 198 210 Q 257 140 316 210" fill="none" stroke="rgba(240,200,138,0.07)" stroke-width="1"/>
+        <path d="M 394 210 Q 454 130 514 210" fill="none" stroke="rgba(240,200,138,0.07)" stroke-width="1"/>
+        <path d="M 576 210 Q 638 125 700 210" fill="none" stroke="rgba(240,200,138,0.1)" stroke-width="1"/>
+        <path d="M 800 210 Q 851 140 903 210" fill="none" stroke="rgba(240,200,138,0.1)" stroke-width="1"/>
+
+        <!-- ── TEXTO CENTRAL BRASIL ── -->
+        <text x="550" y="50" text-anchor="middle" font-family="'Cormorant Garamond',serif" font-size="11" fill="rgba(240,200,138,0.2)" letter-spacing="12" font-weight="400">ATUAÇÃO NACIONAL</text>
+
+        <!-- ── ETIQUETAS INFERIORES ── -->
+        <text x="160" y="278" text-anchor="middle" font-family="'Plus Jakarta Sans',sans-serif" font-size="9" fill="rgba(255,255,255,0.2)" letter-spacing="0.5">7 estados</text>
+        <text x="360" y="280" text-anchor="middle" font-family="'Plus Jakarta Sans',sans-serif" font-size="9" fill="rgba(255,255,255,0.2)" letter-spacing="0.5">9 estados</text>
+        <text x="550" y="262" text-anchor="middle" font-family="'Plus Jakarta Sans',sans-serif" font-size="9" fill="rgba(255,255,255,0.2)" letter-spacing="0.5">4 estados + DF</text>
+        <text x="750" y="286" text-anchor="middle" font-family="'Plus Jakarta Sans',sans-serif" font-size="9" fill="rgba(240,200,138,0.35)" letter-spacing="0.5">4 estados</text>
+        <text x="940" y="265" text-anchor="middle" font-family="'Plus Jakarta Sans',sans-serif" font-size="9" fill="rgba(255,255,255,0.2)" letter-spacing="0.5">3 estados</text>
+
+        <!-- ── LINHA DECORATIVA INFERIOR ── -->
+        <line x1="60" y1="360" x2="1040" y2="360" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+        <line x1="60" y1="363" x2="1040" y2="363" stroke="rgba(255,255,255,0.02)" stroke-width="1"/>
+      </svg>
+    </div>
+
+    <!-- CARDS INFERIORES -->
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px;position:relative;z-index:1">
+      <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:8px;padding:20px;text-align:center">
+        <i class="ti ti-building-hospital" style="font-size:24px;color:var(--copper-pale);display:block;margin-bottom:10px" aria-hidden="true"></i>
+        <div style="font-size:13px;font-weight:600;color:white;margin-bottom:4px">Hospitais públicos e privados</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.38);line-height:1.5">SUS, filantrópicos e ANS</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:8px;padding:20px;text-align:center">
+        <i class="ti ti-users-group" style="font-size:24px;color:var(--copper-pale);display:block;margin-bottom:10px" aria-hidden="true"></i>
+        <div style="font-size:13px;font-weight:600;color:white;margin-bottom:4px">Profissionais em todas as UFs</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.38);line-height:1.5">Banco regional de médicos e equipes</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:8px;padding:20px;text-align:center">
+        <i class="ti ti-truck-delivery" style="font-size:24px;color:var(--copper-pale);display:block;margin-bottom:10px" aria-hidden="true"></i>
+        <div style="font-size:13px;font-weight:600;color:white;margin-bottom:4px">Logística nacional de equipamentos</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.38);line-height:1.5">Entrega e instalação em qualquer estado</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:8px;padding:20px;text-align:center">
+        <i class="ti ti-clock-24" style="font-size:24px;color:var(--copper-pale);display:block;margin-bottom:10px" aria-hidden="true"></i>
+        <div style="font-size:13px;font-weight:600;color:white;margin-bottom:4px">Suporte 24/7 em todo o Brasil</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.38);line-height:1.5">Gestão ininterrupta onde você estiver</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ SOBRE ══ -->
+<section class="sobre-bg" id="sobre">
+  <div class="container">
+    <div class="sobre-grid">
+      <div class="sobre-left">
+        <div class="section-tag">Sobre a GMSS</div>
+        <h2>Uma empresa criada por quem conhece a fundo a realidade hospitalar brasileira</h2>
+        <p>A GMSS — Gerenciamento Médico em Serviços de Saúde nasceu da observação direta de um problema sistêmico: hospitais e unidades de saúde enfrentando dificuldades operacionais, regulatórias e de recursos humanos que comprometiam não apenas sua viabilidade econômica, mas a segurança dos pacientes.</p>
+        <p>Nossa equipe fundadora reúne médicos com formação em gestão hospitalar, especialistas em legislação sanitária e profissionais com experiência prática na implantação de UTIs e centros cirúrgicos em instituições públicas e privadas de todo o Brasil.</p>
+        <p>Não somos apenas uma empresa de locação de equipamentos ou de fornecimento de mão de obra. Somos <strong>parceiros estratégicos de gestão</strong> — assumimos a responsabilidade técnica, operacional e regulatória da sua unidade como se fosse nossa.</p>
+        <div class="sobre-pilares">
+          <div class="pilar">
+            <div class="pilar-icon"><i class="ti ti-eye" aria-hidden="true"></i></div>
+            <div><h4>Visão</h4><p>Ser a principal referência nacional em gestão integrada de serviços de saúde com conformidade regulatória.</p></div>
+          </div>
+          <div class="pilar">
+            <div class="pilar-icon"><i class="ti ti-heart" aria-hidden="true"></i></div>
+            <div><h4>Missão</h4><p>Transformar a gestão hospitalar com excelência técnica, responsabilidade regulatória e comprometimento absoluto com a vida.</p></div>
+          </div>
+          <div class="pilar">
+            <div class="pilar-icon"><i class="ti ti-star" aria-hidden="true"></i></div>
+            <div><h4>Valores</h4><p>Ética, transparência, conformidade legal, segurança do paciente e melhoria contínua como pilares inegociáveis.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="sobre-right">
+        <div class="sobre-quote-box">
+          <div class="sobre-quote-text">A gestão médica especializada não é um custo — é a diferença entre uma unidade que opera com segurança e uma que acumula passivos silenciosamente.</div>
+          <div class="sobre-quote-author">Equipe GMSS — Gerenciamento Médico em Serviços de Saúde</div>
+        </div>
+        <div class="sobre-compliance">
+          <h4>Frameworks de compliance adotados</h4>
+          <div class="compliance-list">
+            <div class="comp-item"><div class="comp-dot"></div>ANVISA — RDCs, Portarias e Resoluções vigentes</div>
+            <div class="comp-item"><div class="comp-dot"></div>CFM — Resoluções do Conselho Federal de Medicina</div>
+            <div class="comp-item"><div class="comp-dot"></div>COFEN — Normas do Conselho Federal de Enfermagem</div>
+            <div class="comp-item"><div class="comp-dot"></div>OMS — Protocolos de Cirurgia Segura e Segurança do Paciente</div>
+            <div class="comp-item"><div class="comp-dot"></div>Joint Commission International — Padrões de acreditação</div>
+            <div class="comp-item"><div class="comp-dot"></div>Ministério da Saúde — PNSP e normativas SUS</div>
+            <div class="comp-item"><div class="comp-dot"></div>ANS — Regras para operadoras e rede credenciada</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONTATO ══ -->
+<section class="contact-bg" id="contato">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Fale Conosco</div>
+      <h2>Solicite uma Proposta Personalizada</h2>
+      <p class="section-sub">Nossa equipe técnica está pronta para entender o contexto da sua instituição, identificar oportunidades de melhoria regulatória e operacional, e apresentar uma proposta sob medida.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-left">
+        <h3>Entre em contato com nossos especialistas</h3>
+        <p>Atendemos hospitais públicos, filantrópicos e privados, UPAs, ambulatórios de especialidades e clínicas. Independentemente do tamanho ou localização da sua unidade, temos uma solução adequada para o seu desafio.</p>
+        <div class="contact-items">
+          <div class="ci">
+            <div class="ci-icon"><i class="ti ti-phone" aria-hidden="true"></i></div>
+            <div><div class="ci-label">Telefone / WhatsApp</div><div class="ci-val">(11) 9 9999-0000</div></div>
+          </div>
+          <div class="ci">
+            <div class="ci-icon"><i class="ti ti-mail" aria-hidden="true"></i></div>
+            <div><div class="ci-label">E-mail Corporativo</div><div class="ci-val">contato@gmss.com.br</div></div>
+          </div>
+          <div class="ci">
+            <div class="ci-icon"><i class="ti ti-map-pin" aria-hidden="true"></i></div>
+            <div><div class="ci-label">Sede</div><div class="ci-val">São Paulo — SP (atendimento nacional)</div></div>
+          </div>
+          <div class="ci">
+            <div class="ci-icon"><i class="ti ti-clock" aria-hidden="true"></i></div>
+            <div><div class="ci-label">Disponibilidade</div><div class="ci-val">24 horas por dia, 7 dias por semana</div></div>
+          </div>
+        </div>
+        <a class="whatsapp-btn" href="#">
+          <i class="ti ti-brand-whatsapp" aria-hidden="true"></i> Falar pelo WhatsApp agora
+        </a>
+      </div>
+
+      <div class="form-card">
+        <div class="form-title">Envie sua solicitação</div>
+        <div class="form-row">
+          <div class="fg"><label>Nome completo</label><input type="text" placeholder="Seu nome"/></div>
+          <div class="fg"><label>Cargo / Função</label><input type="text" placeholder="Diretor, Gerente..."/></div>
+        </div>
+        <div class="fg"><label>Instituição</label><input type="text" placeholder="Nome do hospital, UPA ou clínica"/></div>
+        <div class="form-row">
+          <div class="fg"><label>E-mail corporativo</label><input type="email" placeholder="email@hospital.com.br"/></div>
+          <div class="fg"><label>Telefone / WhatsApp</label><input type="tel" placeholder="(00) 00000-0000"/></div>
+        </div>
+        <div class="fg">
+          <label>Serviço de interesse</label>
+          <select>
+            <option value="">Selecione um serviço</option>
+            <option>Gestão Plena de UTI</option>
+            <option>Gestão Plena de Centro Cirúrgico</option>
+            <option>Mão de Obra Médica Especializada</option>
+            <option>Diagnóstico regulatório gratuito</option>
+            <option>Mais de um serviço</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>Estado (UF)</label>
+          <select>
+            <option value="">Selecione o estado</option>
+            <option>AC</option><option>AL</option><option>AP</option><option>AM</option>
+            <option>BA</option><option>CE</option><option>DF</option><option>ES</option>
+            <option>GO</option><option>MA</option><option>MT</option><option>MS</option>
+            <option>MG</option><option>PA</option><option>PB</option><option>PR</option>
+            <option>PE</option><option>PI</option><option>RJ</option><option>RN</option>
+            <option>RS</option><option>RO</option><option>RR</option><option>SC</option>
+            <option selected>SP</option><option>SE</option><option>TO</option>
+          </select>
+        </div>
+        <div class="fg"><label>Mensagem / Necessidade</label><textarea placeholder="Descreva brevemente o perfil da unidade, o serviço de interesse e o principal desafio que enfrenta atualmente..."></textarea></div>
+        <button class="form-submit" type="button"><i class="ti ti-send" aria-hidden="true"></i> Enviar solicitação</button>
+        <p class="form-note">Suas informações são tratadas com sigilo total. Retorno em até 24 horas úteis por e-mail ou WhatsApp.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">GMSS</div>
+          <div class="footer-sub">Gerenciamento Médico em Serviços de Saúde</div>
+          <p class="footer-desc">Gestão plena, especializada e em conformidade regulatória para UTIs, centros cirúrgicos e equipes médicas em todo o Brasil.</p>
+          <div class="footer-cert">
+            <span class="footer-cert-badge">ANVISA Compliant</span>
+            <span class="footer-cert-badge">CFM Habilitado</span>
+            <span class="footer-cert-badge">COFEN Aderente</span>
+          </div>
+        </div>
+        <div>
+          <h4>Serviços</h4>
+          <a href="#servicos">Gestão Plena de UTIs</a>
+          <a href="#servicos">Gestão de Centros Cirúrgicos</a>
+          <a href="#servicos">Mão de Obra Médica</a>
+          <a href="#contato">Diagnóstico Regulatório</a>
+        </div>
+        <div>
+          <h4>Legislação</h4>
+          <a href="#legislacao">RDC nº 7/2010 — UTI</a>
+          <a href="#legislacao">RDC nº 36/2013 — Segurança</a>
+          <a href="#legislacao">RDC nº 63/2011 — Boas Práticas</a>
+          <a href="#legislacao">RDC nº 15/2012 — CC</a>
+        </div>
+        <div>
+          <h4>Contato</h4>
+          <a href="#">(11) 9 9999-0000</a>
+          <a href="#">contato@gmss.com.br</a>
+          <a href="#">São Paulo — SP</a>
+          <a href="#">Atendimento 24/7</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 GMSS — Gerenciamento Médico em Serviços de Saúde. Todos os direitos reservados.</div>
+      <div class="footer-legal">
+        <a href="#">Política de Privacidade</a>
+        <a href="#">Termos de Uso</a>
+        <a href="#">LGPD</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+function showTab(tab){
+  document.querySelectorAll('.eq-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.eq-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('panel-'+tab).classList.add('active');
+  event.currentTarget.classList.add('active');
+}
+</script>
+</body>
+</html>
