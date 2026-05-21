@@ -297,30 +297,144 @@ footer a:hover{color:var(--copper-pale)}
 .eq-bottom-cta strong{color:white}
 .eq-bottom-cta a{background:var(--copper);color:white;padding:12px 28px;border-radius:5px;text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap;transition:background 0.2s;flex-shrink:0}
 .eq-bottom-cta a:hover{background:var(--copper-light)}
-/* ── RESPONSIVE ── */
-@media(max-width:1000px){
-  .container{padding:0 24px}
+/* ── MOBILE MENU ── */
+.nav-hamburger{display:none;background:none;border:none;cursor:pointer;padding:6px;flex-shrink:0}
+.nav-hamburger i{font-size:26px;color:white}
+.mobile-menu{display:none;position:fixed;inset:0;background:var(--forest);z-index:2000;flex-direction:column;padding:24px}
+.mobile-menu.open{display:flex}
+.mobile-menu-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:40px}
+.mobile-menu-close{background:none;border:none;cursor:pointer;padding:6px}
+.mobile-menu-close i{font-size:28px;color:white}
+.mobile-menu-links{display:flex;flex-direction:column;gap:0;flex:1}
+.mobile-menu-links a{color:rgba(255,255,255,0.75);font-size:20px;font-weight:500;text-decoration:none;padding:18px 0;border-bottom:1px solid rgba(255,255,255,0.07);font-family:'Plus Jakarta Sans',sans-serif;transition:color 0.2s}
+.mobile-menu-links a:hover{color:var(--copper-pale)}
+.mobile-menu-cta{background:var(--copper);color:white;text-align:center;padding:16px;border-radius:6px;font-size:16px;font-weight:600;text-decoration:none;margin-top:32px;font-family:'Plus Jakarta Sans',sans-serif}
+
+/* ── TABLET (max 1024px) ── */
+@media(max-width:1024px){
+  .container{padding:0 32px}
+  .nav-links{gap:18px}
+  .nav-links a{font-size:12px}
   .hero-inner{grid-template-columns:1fr}
   .hero-right{display:none}
-  .hero-left{padding:56px 0}
-  .hero h1{font-size:38px}
+  .hero-left{padding:64px 0}
+  .hero h1{font-size:42px}
   .stats-inner{grid-template-columns:repeat(3,1fr)}
   .stat-item:nth-child(4),.stat-item:nth-child(5){border-top:1px solid rgba(255,255,255,0.05)}
-  section{padding:60px 0}
-  .services-grid{grid-template-columns:1fr}
+  section{padding:64px 0}
+  .services-grid{grid-template-columns:1fr 1fr}
   .leg-grid{grid-template-columns:1fr}
   .dif-layout{grid-template-columns:1fr}
+  .dif-grid{grid-template-columns:1fr 1fr}
   .how-steps{grid-template-columns:1fr 1fr;gap:32px}
   .how-steps::after{display:none}
-  .nacional-layout{grid-template-columns:1fr}
   .sobre-grid{grid-template-columns:1fr}
   .contact-grid{grid-template-columns:1fr}
-  .footer-grid{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:32px}
   .footer-bottom{flex-direction:column;gap:12px;text-align:center}
-  .eq-grid{grid-template-columns:1fr}
+  .eq-grid{grid-template-columns:1fr 1fr}
   .eq-bottom-cta{flex-direction:column}
   .alert-inner{flex-wrap:wrap}
   .alert-cta{margin-left:0}
+  .form-row{grid-template-columns:1fr 1fr}
+}
+
+/* ── MOBILE (max 768px) ── */
+@media(max-width:768px){
+  .container{padding:0 20px}
+
+  /* NAV */
+  .nav-inner{height:64px}
+  .nav-links,.nav-cta{display:none}
+  .nav-hamburger{display:block}
+  .nav-wordmark span{display:none}
+  .nav-wordmark strong{font-size:13px}
+
+  /* HERO */
+  .hero-left{padding:48px 0 40px}
+  .hero h1{font-size:32px;line-height:1.15}
+  .hero-desc{font-size:14px}
+  .hero-badge{font-size:9px;padding:5px 12px}
+  .hero-rdcs-list{gap:5px}
+  .rdc-pill{font-size:10px;padding:2px 8px}
+  .hero-btns{flex-direction:column;gap:10px}
+  .btn-primary,.btn-outline{text-align:center;padding:14px 24px;width:100%}
+
+  /* STATS */
+  .stats-inner{grid-template-columns:1fr 1fr}
+  .stat-item:nth-child(3),.stat-item:nth-child(4),.stat-item:nth-child(5){border-top:1px solid rgba(255,255,255,0.05)}
+  .stat-num{font-size:24px}
+  .stat-label{font-size:9px}
+
+  /* ALERTA */
+  .alert-inner{flex-direction:column;gap:12px}
+  .alert-cta{width:100%;text-align:center;margin-left:0}
+
+  /* SEÇÕES */
+  section{padding:48px 0}
+  section h2{font-size:28px}
+  .section-sub{font-size:14px}
+
+  /* SERVIÇOS */
+  .services-grid{grid-template-columns:1fr}
+  .card-top{padding:24px 20px 18px}
+  .card-body{padding:18px 20px 22px}
+
+  /* LEGISLAÇÃO */
+  .leg-grid{grid-template-columns:1fr}
+  .leg-alert{flex-direction:column;gap:10px}
+
+  /* EQUIPAMENTOS */
+  .eq-tabs{flex-direction:column;width:100%}
+  .eq-tab{padding:12px 20px;text-align:center;border-bottom:1px solid rgba(12,43,30,0.1)}
+  .eq-grid{grid-template-columns:1fr}
+  .eq-intro{flex-direction:column;gap:12px}
+  .eq-bottom-cta{flex-direction:column;text-align:center}
+  .eq-bottom-cta a{width:100%;text-align:center}
+  .eq-legend{flex-direction:column;gap:8px}
+
+  /* COMO FUNCIONA */
+  .how-steps{grid-template-columns:1fr;gap:28px}
+  .how-steps::after{display:none}
+
+  /* DIFERENCIAIS */
+  .dif-layout{grid-template-columns:1fr}
+  .dif-grid{grid-template-columns:1fr}
+
+  /* SOBRE */
+  .sobre-grid{grid-template-columns:1fr}
+  .sobre-left h2{font-size:28px}
+  .sobre-quote-text{font-size:18px}
+
+  /* NACIONAL */
+  .nacional-layout{grid-template-columns:1fr!important}
+
+  /* CONTATO */
+  .contact-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .form-card{padding:24px 20px}
+
+  /* FOOTER */
+  .footer-grid{grid-template-columns:1fr}
+  .footer-top{padding:40px 0 28px}
+  .footer-bottom{flex-direction:column;gap:12px;text-align:center}
+  .footer-legal{flex-wrap:wrap;justify-content:center;gap:12px}
+
+  /* NACIONAL SVG */
+  #nacional svg{height:auto}
+}
+
+/* ── MOBILE PEQUENO (max 480px) ── */
+@media(max-width:480px){
+  .hero h1{font-size:28px}
+  .hero-rdcs{padding:10px 14px}
+  section h2{font-size:26px}
+  .stat-num{font-size:22px}
+  .cover-wordmark{font-size:36px}
+  .dif-side-title{font-size:26px}
+  .contact-left h3{font-size:24px}
+  .sobre-left h2{font-size:24px}
+  .whatsapp-btn{width:100%;justify-content:center}
 }
 </style>
 </head>
@@ -346,9 +460,32 @@ footer a:hover{color:var(--copper-pale)}
         <a href="#contato">Contato</a>
       </div>
       <a class="nav-cta" href="#contato">Solicitar Proposta</a>
+      <button class="nav-hamburger" onclick="toggleMenu()" aria-label="Menu">
+        <i class="ti ti-menu-2"></i>
+      </button>
     </div>
   </div>
 </nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-menu-header">
+    <div style="display:flex;align-items:center;gap:10px">
+      <div style="width:3px;height:28px;background:var(--copper);border-radius:2px"></div>
+      <span style="font-family:'DM Sans',sans-serif;font-weight:700;font-size:20px;color:white;letter-spacing:0.1em">GMSS</span>
+    </div>
+    <button class="mobile-menu-close" onclick="toggleMenu()"><i class="ti ti-x"></i></button>
+  </div>
+  <div class="mobile-menu-links">
+    <a href="#servicos" onclick="toggleMenu()">Serviços</a>
+    <a href="#legislacao" onclick="toggleMenu()">Legislação</a>
+    <a href="#equipamentos" onclick="toggleMenu()">Equipamentos</a>
+    <a href="#diferenciais" onclick="toggleMenu()">Diferenciais</a>
+    <a href="#sobre" onclick="toggleMenu()">Sobre</a>
+    <a href="#contato" onclick="toggleMenu()">Contato</a>
+  </div>
+  <a class="mobile-menu-cta" href="#contato" onclick="toggleMenu()">Solicitar Proposta</a>
+</div>
 
 <!-- ══ HERO ══ -->
 <div class="hero">
@@ -1257,6 +1394,18 @@ function showTab(tab){
   document.getElementById('panel-'+tab).classList.add('active');
   event.currentTarget.classList.add('active');
 }
+function toggleMenu(){
+  const m = document.getElementById('mobileMenu');
+  m.classList.toggle('open');
+  document.body.style.overflow = m.classList.contains('open') ? 'hidden' : '';
+}
+// Fecha menu ao clicar fora
+document.addEventListener('click', function(e){
+  const menu = document.getElementById('mobileMenu');
+  if(menu.classList.contains('open') && !menu.contains(e.target) && !e.target.closest('.nav-hamburger')){
+    toggleMenu();
+  }
+});
 </script>
 </body>
 </html>
